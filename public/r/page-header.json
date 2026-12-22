@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:block",
+  "title": "page-header",
+  "description": "block page-header",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/page-header/page-header.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/page-header/page-header.module.css",
+      "content": ".header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(720px, 100%); }\n.header h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n"
+    },
+    {
+      "path": "registry/blocks/page-header/page-header.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/page-header/page-header.tsx",
+      "content": "import { Button } from \"../../components/button/button\";\nimport styles from \"./page-header.module.css\";\n\nexport function PageHeader({ title, action }: { title: string; action: string }) {\n  return (\n    <header className={styles.header}>\n      <h2>{title}</h2>\n      <Button>{action}</Button>\n    </header>\n  );\n}\n"
+    }
+  ]
+}

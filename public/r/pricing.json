@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing",
+  "type": "registry:block",
+  "title": "pricing",
+  "description": "block pricing",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/pricing/pricing.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/pricing/pricing.module.css",
+      "content": ".row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(640px, 100%); }\n.card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }\n.card h3 { margin: 0; font: 500 18px / 1.2 var(--font-display); }\n.price { margin: 8px 0 0; font: 500 32px / 1 var(--font-display); letter-spacing: -0.04em; }\n.card p { margin: 0 0 8px; color: var(--text-secondary); }\n@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }\n"
+    },
+    {
+      "path": "registry/blocks/pricing/pricing.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/pricing/pricing.tsx",
+      "content": "import { Button } from \"../../components/button/button\";\nimport styles from \"./pricing.module.css\";\n\nconst plans = [\n  { name: \"Studio\", price: \"€0\", note: \"Voor één maker\", action: \"Begin gratis\" },\n  { name: \"Team\", price: \"€18\", note: \"Per persoon, per maand\", action: \"Kies Team\" },\n];\n\nexport function PricingBlock() {\n  return (\n    <div className={styles.row}>\n      {plans.map((plan) => (\n        <article key={plan.name} className={styles.card}>\n          <h3>{plan.name}</h3>\n          <p className={styles.price}>{plan.price}</p>\n          <p>{plan.note}</p>\n          <Button variant={plan.name === \"Team\" ? \"primary\" : \"secondary\"}>{plan.action}</Button>\n        </article>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

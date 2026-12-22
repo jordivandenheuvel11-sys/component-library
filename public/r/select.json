@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "select",
+  "description": "component select",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/select/select.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/select/select.module.css",
+      "content": ".field { display: flex; flex-direction: column; gap: 8px; width: min(320px, 100%); font: 500 14px / 1 var(--font-body); }\n.select {\n  min-height: var(--control-height-md); padding: 0 14px;\n  border: 1px solid var(--border); border-radius: var(--radius-control);\n  background: var(--surface); color: var(--foreground); font: 400 16px / 1 var(--font-body);\n}\n"
+    },
+    {
+      "path": "registry/components/select/select.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/select/select.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./select.module.css\";\n\nexport function Select({ label, options, defaultValue }: { label: string; options: string[]; defaultValue?: string }) {\n  const [value, setValue] = useState(defaultValue ?? options[0]);\n  return (\n    <label className={styles.field}>\n      <span>{label}</span>\n      <select className={styles.select} value={value} onChange={(event) => setValue(event.target.value)}>\n        {options.map((option) => <option key={option}>{option}</option>)}\n      </select>\n    </label>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

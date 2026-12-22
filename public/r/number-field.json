@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "type": "registry:ui",
+  "title": "number-field",
+  "description": "component number-field",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/number-field/number-field.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/number-field/number-field.module.css",
+      "content": ".field { display: flex; flex-direction: column; gap: 8px; }\n.label { font: 500 14px / 1 var(--font-body); }\n.row { display: flex; align-items: center; gap: 8px; }\n.input {\n  width: 72px; min-height: var(--control-height-md); text-align: center;\n  border: 1px solid var(--border); border-radius: var(--radius-control);\n  background: var(--surface); color: var(--foreground); font: 500 16px / 1 var(--font-body);\n}\n"
+    },
+    {
+      "path": "registry/components/number-field/number-field.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/number-field/number-field.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { IconButton } from \"../icon-button/icon-button\";\nimport styles from \"./number-field.module.css\";\n\nexport function NumberField({ label, min = 0, max = 99, defaultValue = 1 }: { label: string; min?: number; max?: number; defaultValue?: number }) {\n  const [value, setValue] = useState(defaultValue);\n  const set = (next: number) => setValue(Math.min(max, Math.max(min, next)));\n  return (\n    <div className={styles.field}>\n      <span className={styles.label} id=\"number-label\">{label}</span>\n      <div className={styles.row}>\n        <IconButton label=\"Verlaag\" onClick={() => set(value - 1)}>−</IconButton>\n        <input className={styles.input} aria-labelledby=\"number-label\" inputMode=\"numeric\" value={value} onChange={(event) => set(Number(event.target.value) || min)} />\n        <IconButton label=\"Verhoog\" onClick={() => set(value + 1)}>+</IconButton>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

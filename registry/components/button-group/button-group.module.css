@@ -1,0 +1,5 @@
+.group { display: inline-flex; align-items: stretch; }
+.group > * { border-radius: 0; }
+.group > *:first-child { border-radius: var(--radius-control) 0 0 var(--radius-control); }
+.group > *:last-child { border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+.group > * + * { margin-left: -1px; }

@@ -1,0 +1,2 @@
+.screen { display: flex; flex-direction: column; gap: 32px; width: 100%; min-width: 0; padding: 16px; background: var(--background); }
+.screen figure, .screen > div { width: 100%; }

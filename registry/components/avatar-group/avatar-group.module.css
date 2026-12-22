@@ -1,0 +1,4 @@
+.group { display: flex; align-items: center; }
+.group > * { margin-left: -8px; box-shadow: 0 0 0 2px var(--surface); }
+.group > *:first-child { margin-left: 0; }
+.more { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-muted); color: var(--text-secondary); font: 500 11px / 1 var(--font-body); }

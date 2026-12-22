@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "card",
+  "description": "component card",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/card/card.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/card/card.module.css",
+      "content": ".card {\n  display: flex; flex-direction: column; gap: 12px;\n  width: min(360px, 100%); padding: 20px;\n  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);\n}\n.card h3 { margin: 0; font: 500 18px / 1.25 var(--font-display); letter-spacing: -0.03em; }\n.card p { margin: 0; color: var(--text-secondary); font: 400 15px / 1.5 var(--font-body); }\n"
+    },
+    {
+      "path": "registry/components/card/card.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/card/card.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport styles from \"./card.module.css\";\nexport function Card({ title, children }: { title: string; children: ReactNode }) {\n  return <article className={styles.card}><h3>{title}</h3><div>{children}</div></article>;\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

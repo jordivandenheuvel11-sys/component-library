@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette",
+  "type": "registry:block",
+  "title": "command-palette",
+  "description": "block command-palette",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/command-palette/command-palette.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/command-palette/command-palette.module.css",
+      "content": ".panel { width: min(420px, 100%); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-raised); }\n.input { width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--foreground); font: 400 16px / 1 var(--font-body); }\n.panel ul { margin: 0; padding: 0; list-style: none; }\n.panel button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; font: 400 14px / 1 var(--font-body); cursor: pointer; }\n.empty { padding: 12px; color: var(--text-muted); }\n@media (hover: hover) and (pointer: fine) { .panel button:hover { background: var(--surface-muted); } }\n"
+    },
+    {
+      "path": "registry/blocks/command-palette/command-palette.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/command-palette/command-palette.tsx",
+      "content": "\"use client\";\nimport { useMemo, useState } from \"react\";\nimport styles from \"./command-palette.module.css\";\n\nconst items = [\"Nieuw project\", \"Open inbox\", \"Ga naar instellingen\", \"Nodig iemand uit\"];\n\nexport function CommandPaletteBlock() {\n  const [query, setQuery] = useState(\"\");\n  const matches = useMemo(() => items.filter((item) => item.toLowerCase().includes(query.toLowerCase())), [query]);\n  return (\n    <div className={styles.panel}>\n      <input className={styles.input} value={query} onChange={(event) => setQuery(event.target.value)} placeholder=\"Zoek een actie\" aria-label=\"Zoek een actie\" />\n      <ul>\n        {matches.length ? matches.map((item) => <li key={item}><button type=\"button\">{item}</button></li>) : <li className={styles.empty}>Geen actie gevonden</li>}\n      </ul>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

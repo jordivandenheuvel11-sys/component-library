@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-collection",
+  "type": "registry:block",
+  "title": "empty-collection",
+  "description": "block empty-collection",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/empty-collection/empty-collection.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/empty-collection/empty-collection.tsx",
+      "content": "import { EmptyState } from \"../../components/empty-state/empty-state\";\nexport function EmptyCollection() {\n  return <EmptyState title=\"Nog geen projecten\" body=\"Maak een project om taken, bestanden en reacties bij elkaar te houden.\" action=\"Maak project\" />;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-form",
+  "type": "registry:block",
+  "title": "settings-form",
+  "description": "block settings-form",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/settings-form/settings-form.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/settings-form/settings-form.module.css",
+      "content": ".form { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(440px, 100%); }\n.form h2 { margin: 0; font: 500 24px / 1.15 var(--font-display); letter-spacing: -0.03em; }\n"
+    },
+    {
+      "path": "registry/blocks/settings-form/settings-form.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/settings-form/settings-form.tsx",
+      "content": "\"use client\";\nimport { Button } from \"../../components/button/button\";\nimport { FormField } from \"../../components/form-field/form-field\";\nimport { Input } from \"../../components/input/input\";\nimport { Switch } from \"../../components/switch/switch\";\nimport styles from \"./settings-form.module.css\";\n\nexport function SettingsForm() {\n  return (\n    <form className={styles.form} onSubmit={(event) => event.preventDefault()}>\n      <h2>Werkruimte</h2>\n      <FormField label=\"Naam van de werkruimte\">{({ id }) => <Input id={id} defaultValue=\"Atelier Lijn\" />}</FormField>\n      <Switch label=\"Stuur een mail bij nieuwe reacties\" defaultChecked />\n      <Button type=\"submit\">Bewaar wijzigingen</Button>\n    </form>\n  );\n}\n"
+    }
+  ]
+}

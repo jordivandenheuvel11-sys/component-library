@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-footer",
+  "type": "registry:block",
+  "title": "site-footer",
+  "description": "block site-footer",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/site-footer/site-footer.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/site-footer/site-footer.module.css",
+      "content": ".footer { display: flex; justify-content: space-between; gap: 16px; width: min(760px, 100%); padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-secondary); font: 400 14px / 1 var(--font-body); }\n.footer nav { display: flex; gap: 16px; }\n.footer a { color: inherit; text-decoration: none; }\n"
+    },
+    {
+      "path": "registry/blocks/site-footer/site-footer.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/site-footer/site-footer.tsx",
+      "content": "import styles from \"./site-footer.module.css\";\nexport function SiteFooter() {\n  return (\n    <footer className={styles.footer}>\n      <span>Lumen</span>\n      <nav aria-label=\"Voettekst\">\n        <a href=\"#componenten\">Componenten</a>\n        <a href=\"#blokken\">Blokken</a>\n        <a href=\"#schermen\">Schermen</a>\n      </nav>\n    </footer>\n  );\n}\n"
+    }
+  ]
+}

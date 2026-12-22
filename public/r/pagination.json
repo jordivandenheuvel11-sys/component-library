@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "pagination",
+  "description": "component pagination",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/pagination/pagination.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/pagination/pagination.module.css",
+      "content": ".nav { display: flex; flex-wrap: wrap; gap: 8px; }\n.page {\n  min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px;\n  background: var(--surface); color: var(--foreground); font: 500 14px / 1 var(--font-body); cursor: pointer;\n  transition: background var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);\n}\n.page[aria-current=\"page\"] { background: var(--ink); color: var(--ink-foreground); border-color: var(--ink); }\n.page:disabled { opacity: 0.4; cursor: not-allowed; }\n.page:active:not(:disabled) { transform: scale(var(--press-scale)); }\n@media (prefers-reduced-motion: reduce) { .page { transition: none; } }\n"
+    },
+    {
+      "path": "registry/components/pagination/pagination.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/pagination/pagination.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./pagination.module.css\";\n\nexport function Pagination({ pages = 5 }: { pages?: number }) {\n  const [page, setPage] = useState(1);\n  return (\n    <nav className={styles.nav} aria-label=\"Paginering\">\n      <button type=\"button\" className={styles.page} disabled={page === 1} onClick={() => setPage((value) => value - 1)}>Vorige</button>\n      {Array.from({ length: pages }, (_, index) => index + 1).map((item) => (\n        <button key={item} type=\"button\" className={styles.page} aria-current={item === page ? \"page\" : undefined} onClick={() => setPage(item)}>{item}</button>\n      ))}\n      <button type=\"button\" className={styles.page} disabled={page === pages} onClick={() => setPage((value) => value + 1)}>Volgende</button>\n    </nav>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

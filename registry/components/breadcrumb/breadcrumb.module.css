@@ -1,0 +1,4 @@
+.list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font: 400 14px / 1 var(--font-body); color: var(--text-muted); }
+.list li + li::before { content: "/"; margin-right: 8px; color: var(--border-strong); }
+.list a { color: var(--text-secondary); text-decoration: none; }
+.list [aria-current="page"] { color: var(--foreground); font-weight: 500; }

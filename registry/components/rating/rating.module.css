@@ -1,0 +1,9 @@
+.row { display: inline-flex; gap: 4px; }
+.star {
+  width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent;
+  color: var(--border-strong); font-size: 22px; cursor: pointer;
+  transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);
+}
+.star[data-on="true"] { color: var(--accent); }
+.star:active { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { .star { transition: none; } }

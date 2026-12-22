@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox",
+  "type": "registry:ui",
+  "title": "combobox",
+  "description": "component combobox",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/combobox/combobox.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/combobox/combobox.module.css",
+      "content": ".box { position: relative; width: min(320px, 100%); }\n.label { display: block; margin-bottom: 8px; font: 500 14px / 1 var(--font-body); }\n.list {\n  position: absolute; z-index: 3; left: 0; right: 0; margin: 8px 0 0; padding: 8px;\n  list-style: none; border: 1px solid var(--border); border-radius: var(--radius-panel);\n  background: var(--surface); box-shadow: var(--shadow-floating);\n  animation: rise var(--duration-standard) var(--ease-enter);\n}\n.option { width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; text-align: left; font: 400 14px / 1 var(--font-body); cursor: pointer; }\n.empty { padding: 12px; color: var(--text-muted); font: 400 14px / 1.4 var(--font-body); }\n@keyframes rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }\n@media (hover: hover) and (pointer: fine) { .option:hover { background: var(--surface-muted); } }\n@media (prefers-reduced-motion: reduce) { .list { animation: none; } }\n"
+    },
+    {
+      "path": "registry/components/combobox/combobox.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/combobox/combobox.tsx",
+      "content": "\"use client\";\nimport { useMemo, useState } from \"react\";\nimport { Input } from \"../input/input\";\nimport styles from \"./combobox.module.css\";\n\nexport function Combobox({ label, options }: { label: string; options: string[] }) {\n  const [query, setQuery] = useState(\"\");\n  const [open, setOpen] = useState(false);\n  const matches = useMemo(() => options.filter((option) => option.toLowerCase().includes(query.toLowerCase())), [options, query]);\n  return (\n    <div className={styles.box}>\n      <label className={styles.label} htmlFor=\"lumen-combo\">{label}</label>\n      <Input id=\"lumen-combo\" role=\"combobox\" aria-expanded={open} aria-controls=\"lumen-combo-list\" value={query} onChange={(event) => { setQuery(event.target.value); setOpen(true); }} onFocus={() => setOpen(true)} placeholder=\"Typ om te filteren\" />\n      {open ? (\n        <ul id=\"lumen-combo-list\" className={styles.list} role=\"listbox\">\n          {matches.length ? matches.map((option) => (\n            <li key={option}>\n              <button type=\"button\" role=\"option\" aria-selected={query === option} className={styles.option} onClick={() => { setQuery(option); setOpen(false); }}>{option}</button>\n            </li>\n          )) : <li className={styles.empty}>Geen resultaat</li>}\n        </ul>\n      ) : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

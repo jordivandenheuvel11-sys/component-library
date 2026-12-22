@@ -1,0 +1,57 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-height-md);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: 500 15px / 1 var(--font-body);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-enter),
+    opacity var(--duration-fast) ease;
+}
+.button:active:not(:disabled):not([aria-disabled="true"]) { transform: scale(var(--press-scale)); }
+.button:disabled { cursor: not-allowed; opacity: 0.45; }
+.button[aria-busy="true"] { cursor: progress; }
+.primary { color: var(--accent-foreground); background: var(--accent); }
+.secondary { color: var(--foreground); background: var(--surface); border-color: var(--border); box-shadow: var(--shadow-resting); }
+.ghost { color: var(--text-secondary); background: transparent; }
+.ink { color: var(--ink-foreground); background: var(--ink); }
+.danger { color: var(--danger); background: var(--surface); border-color: var(--border-strong); }
+.sm { min-height: var(--control-height-sm); padding-inline: 12px; border-radius: 10px; font-size: 14px; }
+.lg { min-height: var(--control-height-lg); padding-inline: 20px; font-size: 16px; }
+.iconOnly { width: var(--control-height-md); padding: 0; }
+.iconOnly.sm { width: var(--control-height-sm); }
+.iconOnly.lg { width: var(--control-height-lg); }
+.label { display: inline-flex; align-items: center; gap: 8px; transition: opacity var(--duration-fast) ease; }
+.hidden { opacity: 0; }
+.spinner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) { background: var(--accent-strong); }
+  .secondary:hover:not(:disabled), .ghost:hover:not(:disabled) { background: var(--surface-muted); color: var(--foreground); }
+  .ink:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 86%, var(--background)); }
+  .danger:hover:not(:disabled) { background: var(--surface-muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .label { transition: none; }
+  .spinner { animation: none; border-right-color: currentColor; opacity: 0.7; }
+}

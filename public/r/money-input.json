@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "money-input",
+  "type": "registry:ui",
+  "title": "money-input",
+  "description": "component money-input",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/money-input/money-input.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/money-input/money-input.module.css",
+      "content": ".field { display: flex; flex-direction: column; gap: 8px; width: min(280px, 100%); font: 500 14px / 1 var(--font-body); }\n.control {\n  display: flex; align-items: center; gap: 8px;\n  min-height: var(--control-height-md); padding: 0 14px;\n  border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface);\n}\n.control input { width: 100%; border: 0; background: transparent; color: var(--foreground); font: 500 16px / 1 var(--font-body); }\n.control input:focus { outline: none; }\n.control:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }\n"
+    },
+    {
+      "path": "registry/components/money-input/money-input.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/money-input/money-input.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./money-input.module.css\";\n\nexport function MoneyInput({ label = \"Bedrag\" }: { label?: string }) {\n  const [value, setValue] = useState(\"128,00\");\n  return (\n    <label className={styles.field}>\n      <span>{label}</span>\n      <span className={styles.control}>\n        <span aria-hidden=\"true\">€</span>\n        <input inputMode=\"decimal\" value={value} onChange={(event) => setValue(event.target.value)} />\n      </span>\n    </label>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

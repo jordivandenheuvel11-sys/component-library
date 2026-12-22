@@ -1,0 +1,4 @@
+.row { display: inline-flex; align-items: center; gap: 8px; font: 500 14px / 1 var(--font-body); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.dot[data-tone="live"] { background: var(--accent); }
+.dot[data-tone="danger"] { background: var(--danger); }

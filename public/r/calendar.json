@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:ui",
+  "title": "calendar",
+  "description": "component calendar",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/calendar/calendar.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/calendar/calendar.module.css",
+      "content": ".cal { width: min(320px, 100%); padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); }\n.head { margin-bottom: 16px; font: 500 16px / 1 var(--font-body); letter-spacing: -0.02em; }\n.week, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }\n.week { margin-bottom: 8px; color: var(--text-muted); font: 500 12px / 1 var(--font-body); text-align: center; }\n.day {\n  min-height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--foreground);\n  font: 500 14px / 1 var(--font-body); cursor: pointer;\n  transition: background var(--duration-fast) ease, color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);\n}\n.day[aria-pressed=\"true\"] { background: var(--accent); color: var(--accent-foreground); }\n.day:active { transform: scale(var(--press-scale)); }\n@media (hover: hover) and (pointer: fine) { .day:hover { background: var(--surface-muted); } .day[aria-pressed=\"true\"]:hover { background: var(--accent); } }\n@media (prefers-reduced-motion: reduce) { .day { transition: none; } }\n"
+    },
+    {
+      "path": "registry/components/calendar/calendar.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/calendar/calendar.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./calendar.module.css\";\n\nconst WEEK = [\"ma\", \"di\", \"wo\", \"do\", \"vr\", \"za\", \"zo\"];\n// September 2026 starts on Tuesday. Fixed so prerender does not read the clock.\nconst DAYS = Array.from({ length: 30 }, (_, index) => index + 1);\n\nexport function Calendar({ onSelect }: { onSelect?: (day: number) => void }) {\n  const [selected, setSelected] = useState(18);\n  return (\n    <div className={styles.cal}>\n      <div className={styles.head}>\n        <strong>september 2026</strong>\n      </div>\n      <div className={styles.week}>{WEEK.map((day) => <span key={day}>{day}</span>)}</div>\n      <div className={styles.grid}>\n        <span />\n        {DAYS.map((day) => (\n          <button\n            key={day}\n            type=\"button\"\n            className={styles.day}\n            aria-pressed={selected === day}\n            onClick={() => { setSelected(day); onSelect?.(day); }}\n          >\n            {day}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

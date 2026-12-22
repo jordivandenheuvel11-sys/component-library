@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "login",
+  "type": "registry:block",
+  "title": "login",
+  "description": "block login",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/login/login.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/login/login.module.css",
+      "content": ".card { display: flex; flex-direction: column; gap: 16px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }\n.card h2 { margin: 0; font: 500 28px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n.card p { margin: 0; color: var(--text-secondary); }\n"
+    },
+    {
+      "path": "registry/blocks/login/login.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/login/login.tsx",
+      "content": "\"use client\";\nimport { Button } from \"../../components/button/button\";\nimport { FormField } from \"../../components/form-field/form-field\";\nimport { Input } from \"../../components/input/input\";\nimport { PasswordField } from \"../../components/password-field/password-field\";\nimport styles from \"./login.module.css\";\n\nexport function LoginBlock() {\n  return (\n    <form className={styles.card} onSubmit={(event) => event.preventDefault()}>\n      <h2>Inloggen</h2>\n      <p>Ga verder met het account van je werkruimte.</p>\n      <FormField label=\"E-mail\">{({ id }) => <Input id={id} type=\"email\" autoComplete=\"email\" placeholder=\"naam@studio.nl\" />}</FormField>\n      <FormField label=\"Wachtwoord\">{({ id, describedBy }) => <PasswordField id={id} describedBy={describedBy} />}</FormField>\n      <Button type=\"submit\">Log in</Button>\n    </form>\n  );\n}\n"
+    }
+  ]
+}

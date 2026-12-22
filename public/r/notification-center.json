@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-center",
+  "type": "registry:block",
+  "title": "notification-center",
+  "description": "block notification-center",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/notification-center/notification-center.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/notification-center/notification-center.module.css",
+      "content": ".panel { width: min(380px, 100%); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }\n.panel h2 { margin: 8px 12px 4px; font: 500 16px / 1.2 var(--font-display); }\n.panel ul { margin: 0; padding: 0; list-style: none; }\n.panel li { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; font: 400 14px / 1.35 var(--font-body); }\n.panel time { color: var(--text-muted); white-space: nowrap; }\n"
+    },
+    {
+      "path": "registry/blocks/notification-center/notification-center.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/notification-center/notification-center.tsx",
+      "content": "import styles from \"./notification-center.module.css\";\nconst notes = [\n  [\"Noor heeft een reactie geplaatst\", \"2 min\"],\n  [\"Review staat op vrijdag\", \"1 uur\"],\n  [\"Export is klaar\", \"gisteren\"],\n];\nexport function NotificationCenter() {\n  return (\n    <section className={styles.panel} aria-label=\"Meldingen\">\n      <h2>Meldingen</h2>\n      <ul>\n        {notes.map(([text, time]) => <li key={text}><span>{text}</span><time>{time}</time></li>)}\n      </ul>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

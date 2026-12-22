@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "contacts",
+  "type": "registry:block",
+  "title": "contacts",
+  "description": "screen contacts",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/screens/contacts/contacts.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/screens/contacts/contacts.module.css",
+      "content": ".screen { display: flex; flex-direction: column; gap: 16px; width: min(480px, 100%); }\n.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n.screen ul { margin: 0; padding: 0; list-style: none; }\n.screen li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }\n.screen strong { display: block; font: 500 15px / 1.3 var(--font-body); }\n.meta { color: var(--text-secondary); font: 400 13px / 1.3 var(--font-body); }\n"
+    },
+    {
+      "path": "registry/screens/contacts/contacts.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/screens/contacts/contacts.tsx",
+      "content": "import { Avatar } from \"../../components/avatar/avatar\";\nimport { SearchField } from \"../../components/search-field/search-field\";\nimport styles from \"./contacts.module.css\";\n\nconst people = [\n  [\"Noor Bakker\", \"Ontwerp\"],\n  [\"Samir El Idrissi\", \"Product\"],\n  [\"Lotte Visser\", \"Onderzoek\"],\n];\n\nexport function ContactsScreen() {\n  return (\n    <div className={styles.screen}>\n      <h2>Contacten</h2>\n      <SearchField placeholder=\"Zoek een persoon\" />\n      <ul>\n        {people.map(([name, role]) => (\n          <li key={name}><Avatar name={name} /><span className={styles.meta}><strong>{name}</strong>{role}</span></li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

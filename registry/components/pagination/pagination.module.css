@@ -1,0 +1,10 @@
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.page {
+  min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); color: var(--foreground); font: 500 14px / 1 var(--font-body); cursor: pointer;
+  transition: background var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);
+}
+.page[aria-current="page"] { background: var(--ink); color: var(--ink-foreground); border-color: var(--ink); }
+.page:disabled { opacity: 0.4; cursor: not-allowed; }
+.page:active:not(:disabled) { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { .page { transition: none; } }

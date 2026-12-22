@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "toast",
+  "description": "component toast",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/toast/toast.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/toast/toast.module.css",
+      "content": ".toast {\n  position: fixed; right: 24px; bottom: 24px; z-index: 50;\n  display: flex; align-items: center; gap: 16px;\n  padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--ink-foreground);\n  font: 500 14px / 1 var(--font-body); box-shadow: var(--shadow-floating);\n  animation: rise var(--duration-considered) var(--ease-enter);\n}\n.toast button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }\n@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }\n@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }\n"
+    },
+    {
+      "path": "registry/components/toast/toast.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/toast/toast.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Button } from \"../button/button\";\nimport styles from \"./toast.module.css\";\n\nexport function ToastDemo() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div>\n      <Button onClick={() => setOpen(true)}>Toon melding</Button>\n      {open ? (\n        <div className={styles.toast} role=\"status\">\n          <span>Wijzigingen opgeslagen</span>\n          <button type=\"button\" onClick={() => setOpen(false)}>Sluiten</button>\n        </div>\n      ) : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

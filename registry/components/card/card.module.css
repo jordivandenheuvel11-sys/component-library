@@ -1,0 +1,7 @@
+.card {
+  display: flex; flex-direction: column; gap: 12px;
+  width: min(360px, 100%); padding: 20px;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+}
+.card h3 { margin: 0; font: 500 18px / 1.25 var(--font-display); letter-spacing: -0.03em; }
+.card p { margin: 0; color: var(--text-secondary); font: 400 15px / 1.5 var(--font-body); }

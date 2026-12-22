@@ -1,0 +1,7 @@
+.avatar {
+  display: inline-grid; place-items: center; border-radius: 50%;
+  background: var(--ink); color: var(--ink-foreground); font: 500 13px / 1 var(--font-body);
+}
+.sm { width: 28px; height: 28px; font-size: 11px; }
+.md { width: 40px; height: 40px; }
+.lg { width: 56px; height: 56px; font-size: 16px; }

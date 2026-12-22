@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats",
+  "type": "registry:block",
+  "title": "stats",
+  "description": "block stats",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/stats/stats.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/stats/stats.module.css",
+      "content": ".row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }\n.row > * { width: 100%; }\n@media (max-width: 700px) { .row { grid-template-columns: 1fr; } }\n"
+    },
+    {
+      "path": "registry/blocks/stats/stats.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/stats/stats.tsx",
+      "content": "import { MetricCard } from \"../../components/metric-card/metric-card\";\nimport styles from \"./stats.module.css\";\nexport function StatsBlock() {\n  return (\n    <div className={styles.row}>\n      <MetricCard label=\"Open taken\" value=\"14\" hint=\"3 verlopen vandaag\" />\n      <MetricCard label=\"Reacties\" value=\"6\" hint=\"Wachten op antwoord\" />\n      <MetricCard label=\"Afgerond\" value=\"28\" hint=\"Deze maand\" />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

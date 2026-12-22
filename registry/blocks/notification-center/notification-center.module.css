@@ -1,0 +1,5 @@
+.panel { width: min(380px, 100%); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.panel h2 { margin: 8px 12px 4px; font: 500 16px / 1.2 var(--font-display); }
+.panel ul { margin: 0; padding: 0; list-style: none; }
+.panel li { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; font: 400 14px / 1.35 var(--font-body); }
+.panel time { color: var(--text-muted); white-space: nowrap; }

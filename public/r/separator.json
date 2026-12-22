@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "separator",
+  "description": "component separator",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/separator/separator.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/separator/separator.module.css",
+      "content": ".line { width: 100%; height: 1px; margin: 0; border: 0; background: var(--border); }\n"
+    },
+    {
+      "path": "registry/components/separator/separator.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/separator/separator.tsx",
+      "content": "import styles from \"./separator.module.css\";\nexport function Separator() {\n  return <hr className={styles.line} />;\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

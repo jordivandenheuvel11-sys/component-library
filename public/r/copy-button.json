@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "copy-button",
+  "description": "component copy-button",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/copy-button/copy-button.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/copy-button/copy-button.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Button } from \"../button/button\";\n\nexport function CopyButton({ value, label = \"Kopieer\" }: { value: string; label?: string }) {\n  const [copied, setCopied] = useState(false);\n  return (\n    <Button\n      variant=\"secondary\"\n      onClick={async () => {\n        await navigator.clipboard.writeText(value);\n        setCopied(true);\n        window.setTimeout(() => setCopied(false), 1600);\n      }}\n    >\n      {copied ? \"Gekopieerd\" : label}\n    </Button>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

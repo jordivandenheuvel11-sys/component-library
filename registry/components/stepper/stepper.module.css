@@ -1,0 +1,7 @@
+.wrap { width: min(480px, 100%); }
+.list { display: flex; gap: 16px; margin: 0 0 24px; padding: 0; list-style: none; }
+.step { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font: 500 14px / 1 var(--font-body); }
+.step span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-muted); }
+.step[data-state="current"] { color: var(--foreground); }
+.step[data-state="current"] span, .step[data-state="done"] span { background: var(--accent); color: var(--accent-foreground); }
+.actions { display: flex; gap: 8px; }

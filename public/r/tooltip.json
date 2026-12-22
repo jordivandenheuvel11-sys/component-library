@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "tooltip",
+  "description": "component tooltip",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/tooltip/tooltip.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/tooltip/tooltip.module.css",
+      "content": ".wrap { position: relative; display: inline-flex; }\n.trigger { min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--foreground); font: 500 14px / 1 var(--font-body); cursor: help; }\n.tip {\n  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);\n  padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--ink-foreground);\n  font: 400 13px / 1.2 var(--font-body); white-space: nowrap;\n  animation: rise var(--duration-fast) var(--ease-enter);\n}\n@keyframes rise { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translate(-50%, 0); } }\n@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }\n"
+    },
+    {
+      "path": "registry/components/tooltip/tooltip.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/tooltip/tooltip.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./tooltip.module.css\";\n\nexport function Tooltip({ label, children }: { label: string; children: string }) {\n  const [open, setOpen] = useState(false);\n  return (\n    <span className={styles.wrap} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>\n      <button type=\"button\" className={styles.trigger}>{children}</button>\n      {open ? <span className={styles.tip} role=\"tooltip\">{label}</span> : null}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+.screen { display: flex; flex-direction: column; gap: 24px; width: min(640px, 100%); padding: 24px; }
+.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }

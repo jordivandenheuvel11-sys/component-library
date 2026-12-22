@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "avatar",
+  "description": "component avatar",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/avatar/avatar.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/avatar/avatar.module.css",
+      "content": ".avatar {\n  display: inline-grid; place-items: center; border-radius: 50%;\n  background: var(--ink); color: var(--ink-foreground); font: 500 13px / 1 var(--font-body);\n}\n.sm { width: 28px; height: 28px; font-size: 11px; }\n.md { width: 40px; height: 40px; }\n.lg { width: 56px; height: 56px; font-size: 16px; }\n"
+    },
+    {
+      "path": "registry/components/avatar/avatar.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/avatar/avatar.tsx",
+      "content": "import styles from \"./avatar.module.css\";\n\nexport function Avatar({ name, size = \"md\" }: { name: string; size?: \"sm\" | \"md\" | \"lg\" }) {\n  const initials = name.split(\" \").map((part) => part[0]).join(\"\").slice(0, 2).toUpperCase();\n  return <span className={`${styles.avatar} ${styles[size]}`} aria-label={name}>{initials}</span>;\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

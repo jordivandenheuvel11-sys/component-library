@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button",
+  "type": "registry:ui",
+  "title": "split-button",
+  "description": "component split-button",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/split-button/split-button.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/split-button/split-button.module.css",
+      "content": ".wrap { position: relative; display: inline-flex; }\n.main { border-radius: var(--radius-control) 0 0 var(--radius-control); }\n.wrap > button:nth-child(2) { border-radius: 0 var(--radius-control) var(--radius-control) 0; border-left: 1px solid color-mix(in oklab, var(--accent-foreground) 28%, transparent); }\n.menu {\n  position: absolute; top: calc(100% + 8px); right: 0; z-index: 4;\n  min-width: 180px; padding: 8px;\n  border: 1px solid var(--border); border-radius: var(--radius-panel);\n  background: var(--surface); box-shadow: var(--shadow-floating);\n  animation: rise var(--duration-standard) var(--ease-enter);\n}\n.item {\n  display: block; width: 100%; min-height: 40px; padding: 0 12px;\n  border: 0; border-radius: 10px; background: transparent; color: var(--foreground);\n  font: 400 14px / 1 var(--font-body); text-align: left; cursor: pointer;\n}\n@keyframes rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }\n@media (hover: hover) and (pointer: fine) { .item:hover { background: var(--surface-muted); } }\n@media (prefers-reduced-motion: reduce) { .menu { animation: none; } }\n"
+    },
+    {
+      "path": "registry/components/split-button/split-button.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/split-button/split-button.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Button } from \"../button/button\";\nimport styles from \"./split-button.module.css\";\n\nexport function SplitButton({\n  label, options, onSelect,\n}: {\n  label: string;\n  options: string[];\n  onSelect?: (option: string) => void;\n}) {\n  const [open, setOpen] = useState(false);\n  return (\n    <div className={styles.wrap}>\n      <Button className={styles.main}>{label}</Button>\n      <Button variant=\"primary\" iconOnly aria-label=\"Meer acties\" aria-expanded={open} onClick={() => setOpen((value) => !value)}>\n        <span aria-hidden=\"true\">▾</span>\n      </Button>\n      {open ? (\n        <div className={styles.menu} role=\"menu\">\n          {options.map((option) => (\n            <button key={option} type=\"button\" role=\"menuitem\" className={styles.item} onClick={() => { onSelect?.(option); setOpen(false); }}>\n              {option}\n            </button>\n          ))}\n        </div>\n      ) : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

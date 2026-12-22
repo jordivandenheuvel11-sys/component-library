@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "sheet",
+  "description": "component sheet",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/sheet/sheet.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/sheet/sheet.module.css",
+      "content": ".layer { position: fixed; inset: 0; z-index: 40; }\n.scrim { position: absolute; inset: 0; border: 0; background: var(--scrim); }\n.sheet {\n  position: absolute; right: 0; bottom: 0; left: 0; padding: 24px 24px 32px;\n  border-radius: 24px 24px 0 0; background: var(--surface); box-shadow: var(--shadow-floating);\n  animation: up var(--duration-considered) var(--ease-enter);\n}\n.sheet h2 { margin: 0 0 8px; font: 500 20px / 1.2 var(--font-display); }\n.sheet p { margin: 0 0 16px; color: var(--text-secondary); }\n@keyframes up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }\n"
+    },
+    {
+      "path": "registry/components/sheet/sheet.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/sheet/sheet.tsx",
+      "content": "\"use client\";\nimport { Button } from \"../button/button\";\nimport styles from \"./sheet.module.css\";\n\nexport function Sheet({ open, title, onClose }: { open: boolean; title: string; onClose: () => void }) {\n  if (!open) return null;\n  return (\n    <div className={styles.layer}>\n      <button type=\"button\" className={styles.scrim} aria-label=\"Sluit blad\" onClick={onClose} />\n      <div className={styles.sheet} role=\"dialog\" aria-modal=\"true\" aria-label={title}>\n        <h2>{title}</h2>\n        <p>Kies wat je wilt meenemen naar de volgende stap.</p>\n        <Button onClick={onClose}>Sluit blad</Button>\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

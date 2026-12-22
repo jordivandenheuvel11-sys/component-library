@@ -1,0 +1,8 @@
+.block { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.copy {
+  display: block; margin: 8px 8px 0 auto; min-height: 32px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--foreground);
+  font: 500 12px / 1 var(--font-body); cursor: pointer;
+}
+.block pre { margin: 0; padding: 12px 16px 16px; overflow: auto; }
+.block code { font: 400 13px / 1.55 var(--font-mono); color: var(--foreground); white-space: pre; }

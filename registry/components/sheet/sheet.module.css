@@ -1,0 +1,11 @@
+.layer { position: fixed; inset: 0; z-index: 40; }
+.scrim { position: absolute; inset: 0; border: 0; background: var(--scrim); }
+.sheet {
+  position: absolute; right: 0; bottom: 0; left: 0; padding: 24px 24px 32px;
+  border-radius: 24px 24px 0 0; background: var(--surface); box-shadow: var(--shadow-floating);
+  animation: up var(--duration-considered) var(--ease-enter);
+}
+.sheet h2 { margin: 0 0 8px; font: 500 20px / 1.2 var(--font-display); }
+.sheet p { margin: 0 0 16px; color: var(--text-secondary); }
+@keyframes up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }

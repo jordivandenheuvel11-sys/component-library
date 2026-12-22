@@ -1,0 +1,3 @@
+.wrap { display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font: 500 14px / 1 var(--font-body); }
+.wrap span { color: var(--text-secondary); }
+.wrap svg { width: 96px; height: 28px; }

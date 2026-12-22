@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "accordion",
+  "description": "component accordion",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/accordion/accordion.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/accordion/accordion.module.css",
+      "content": ".list { width: min(520px, 100%); border-top: 1px solid var(--border); }\n.item { border-bottom: 1px solid var(--border); }\n.trigger {\n  display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px;\n  border: 0; background: transparent; color: var(--foreground); font: 500 16px / 1.3 var(--font-body); text-align: left; cursor: pointer;\n}\n.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-considered) var(--ease-enter); }\n.panel[data-open=\"true\"] { grid-template-rows: 1fr; }\n.panel p { overflow: hidden; margin: 0; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); }\n.panel[data-open=\"true\"] p { padding-bottom: 16px; }\n@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }\n"
+    },
+    {
+      "path": "registry/components/accordion/accordion.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/accordion/accordion.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./accordion.module.css\";\n\nexport function Accordion({ items }: { items: Array<{ title: string; body: string }> }) {\n  const [open, setOpen] = useState(0);\n  return (\n    <div className={styles.list}>\n      {items.map((item, index) => {\n        const expanded = open === index;\n        return (\n          <div key={item.title} className={styles.item}>\n            <button type=\"button\" className={styles.trigger} aria-expanded={expanded} onClick={() => setOpen(expanded ? -1 : index)}>\n              {item.title}\n              <span aria-hidden=\"true\">{expanded ? \"−\" : \"+\"}</span>\n            </button>\n            <div className={styles.panel} data-open={expanded}>\n              <p>{item.body}</p>\n            </div>\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

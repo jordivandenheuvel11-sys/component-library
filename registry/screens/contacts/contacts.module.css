@@ -1,0 +1,6 @@
+.screen { display: flex; flex-direction: column; gap: 16px; width: min(480px, 100%); }
+.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }
+.screen ul { margin: 0; padding: 0; list-style: none; }
+.screen li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.screen strong { display: block; font: 500 15px / 1.3 var(--font-body); }
+.meta { color: var(--text-secondary); font: 400 13px / 1.3 var(--font-body); }

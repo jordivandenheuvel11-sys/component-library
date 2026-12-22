@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signup",
+  "type": "registry:block",
+  "title": "signup",
+  "description": "block signup",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/signup/signup.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/signup/signup.module.css",
+      "content": ".card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }\n.card h2 { margin: 0; font: 500 28px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n"
+    },
+    {
+      "path": "registry/blocks/signup/signup.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/signup/signup.tsx",
+      "content": "\"use client\";\nimport { Button } from \"../../components/button/button\";\nimport { Checkbox } from \"../../components/checkbox/checkbox\";\nimport { FormField } from \"../../components/form-field/form-field\";\nimport { Input } from \"../../components/input/input\";\nimport styles from \"./signup.module.css\";\n\nexport function SignupBlock() {\n  return (\n    <form className={styles.card} onSubmit={(event) => event.preventDefault()}>\n      <h2>Account maken</h2>\n      <FormField label=\"Naam\">{({ id }) => <Input id={id} autoComplete=\"name\" />}</FormField>\n      <FormField label=\"E-mail\" hint=\"We sturen een bevestiging naar dit adres.\">{({ id, describedBy }) => <Input id={id} type=\"email\" aria-describedby={describedBy} />}</FormField>\n      <Checkbox label=\"Ik ga akkoord met de voorwaarden\" />\n      <Button type=\"submit\">Maak account</Button>\n    </form>\n  );\n}\n"
+    }
+  ]
+}

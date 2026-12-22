@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "badge",
+  "description": "component badge",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/badge/badge.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/badge/badge.module.css",
+      "content": ".badge {\n  display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px;\n  border-radius: 999px; background: var(--surface-muted); color: var(--text-secondary);\n  font: 500 12px / 1 var(--font-body);\n}\n.badge[data-tone=\"accent\"] { background: var(--accent-subtle); color: var(--accent-strong); }\n.badge[data-tone=\"danger\"] { color: var(--danger); }\n"
+    },
+    {
+      "path": "registry/components/badge/badge.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/badge/badge.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport styles from \"./badge.module.css\";\n\nexport function Badge({ children, tone = \"neutral\" }: { children: ReactNode; tone?: \"neutral\" | \"accent\" | \"danger\" }) {\n  return <span className={styles.badge} data-tone={tone}>{children}</span>;\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-dropzone",
+  "type": "registry:ui",
+  "title": "file-dropzone",
+  "description": "component file-dropzone",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/file-dropzone/file-dropzone.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/file-dropzone/file-dropzone.module.css",
+      "content": ".zone {\n  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;\n  width: min(420px, 100%); min-height: 160px; padding: 24px;\n  border: 1px dashed var(--border-strong); border-radius: var(--radius-surface);\n  background: var(--surface); color: var(--text-secondary); text-align: center; cursor: pointer;\n  transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease;\n}\n.zone strong { color: var(--foreground); font: 500 16px / 1.3 var(--font-body); }\n.zone[data-over=\"true\"] { border-color: var(--accent); background: var(--accent-subtle); }\n.input { position: absolute; width: 1px; height: 1px; opacity: 0; }\n@media (prefers-reduced-motion: reduce) { .zone { transition: none; } }\n"
+    },
+    {
+      "path": "registry/components/file-dropzone/file-dropzone.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/file-dropzone/file-dropzone.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./file-dropzone.module.css\";\n\nexport function FileDropzone() {\n  const [name, setName] = useState<string | null>(null);\n  const [over, setOver] = useState(false);\n  return (\n    <label\n      className={styles.zone}\n      data-over={over}\n      onDragOver={(event) => { event.preventDefault(); setOver(true); }}\n      onDragLeave={() => setOver(false)}\n      onDrop={(event) => { event.preventDefault(); setOver(false); setName(event.dataTransfer.files[0]?.name ?? null); }}\n    >\n      <input type=\"file\" className={styles.input} onChange={(event) => setName(event.target.files?.[0]?.name ?? null)} />\n      <strong>{name ? name : \"Sleep een bestand hierheen\"}</strong>\n      <span>{name ? \"Kies een ander bestand\" : \"of klik om te kiezen\"}</span>\n    </label>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

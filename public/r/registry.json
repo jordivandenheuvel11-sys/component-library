@@ -1,0 +1,334 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "lumen",
+  "items": [
+    {
+      "name": "lumen-foundation",
+      "type": "registry:style"
+    },
+    {
+      "name": "button",
+      "type": "registry:ui"
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui"
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui"
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui"
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui"
+    },
+    {
+      "name": "hold-confirm",
+      "type": "registry:ui"
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "type": "registry:ui"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui"
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui"
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui"
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui"
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui"
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui"
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui"
+    },
+    {
+      "name": "money-input",
+      "type": "registry:ui"
+    },
+    {
+      "name": "select",
+      "type": "registry:ui"
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui"
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui"
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui"
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui"
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui"
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui"
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui"
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui"
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui"
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui"
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui"
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui"
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui"
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui"
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui"
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui"
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui"
+    },
+    {
+      "name": "card",
+      "type": "registry:ui"
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:ui"
+    },
+    {
+      "name": "media-card",
+      "type": "registry:ui"
+    },
+    {
+      "name": "profile-card",
+      "type": "registry:ui"
+    },
+    {
+      "name": "choice-card",
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:ui"
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui"
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui"
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui"
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui"
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui"
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui"
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui"
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui"
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui"
+    },
+    {
+      "name": "theme-switch",
+      "type": "registry:ui"
+    },
+    {
+      "name": "login",
+      "type": "registry:block"
+    },
+    {
+      "name": "signup",
+      "type": "registry:block"
+    },
+    {
+      "name": "settings-form",
+      "type": "registry:block"
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block"
+    },
+    {
+      "name": "app-header",
+      "type": "registry:block"
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block"
+    },
+    {
+      "name": "faq",
+      "type": "registry:block"
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block"
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block"
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block"
+    },
+    {
+      "name": "hero",
+      "type": "registry:block"
+    },
+    {
+      "name": "stats",
+      "type": "registry:block"
+    },
+    {
+      "name": "empty-collection",
+      "type": "registry:block"
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:block"
+    },
+    {
+      "name": "settings",
+      "type": "registry:block"
+    },
+    {
+      "name": "inbox",
+      "type": "registry:block"
+    },
+    {
+      "name": "contacts",
+      "type": "registry:block"
+    },
+    {
+      "name": "agenda",
+      "type": "registry:block"
+    },
+    {
+      "name": "board",
+      "type": "registry:block"
+    }
+  ]
+}

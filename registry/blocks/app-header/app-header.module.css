@@ -1,0 +1,2 @@
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(760px, 100%); padding: 12px 0; }
+.header strong { font: 500 16px / 1 var(--font-body); letter-spacing: -0.02em; }

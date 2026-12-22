@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agenda",
+  "type": "registry:block",
+  "title": "agenda",
+  "description": "screen agenda",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/screens/agenda/agenda.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/screens/agenda/agenda.module.css",
+      "content": ".screen { display: flex; flex-direction: column; gap: 24px; }\n.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n.row { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; }\n"
+    },
+    {
+      "path": "registry/screens/agenda/agenda.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/screens/agenda/agenda.tsx",
+      "content": "import { Calendar } from \"../../components/calendar/calendar\";\nimport { Timeline } from \"../../components/timeline/timeline\";\nimport styles from \"./agenda.module.css\";\n\nexport function AgendaScreen() {\n  return (\n    <div className={styles.screen}>\n      <h2>Agenda</h2>\n      <div className={styles.row}>\n        <Calendar />\n        <Timeline />\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

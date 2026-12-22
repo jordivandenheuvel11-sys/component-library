@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq",
+  "type": "registry:block",
+  "title": "faq",
+  "description": "block faq",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/faq/faq.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/faq/faq.tsx",
+      "content": "import { Accordion } from \"../../components/accordion/accordion\";\nexport function FaqBlock() {\n  return (\n    <Accordion items={[\n      { title: \"Blijft de code van mij?\", body: \"Ja. Je kopieert de bron naar je project en past hem aan.\" },\n      { title: \"Werkt dit zonder Tailwind?\", body: \"Ja. Elk stuk gebruikt CSS-modules en de gedeelde tokens.\" },\n      { title: \"Kan ik het thema wijzigen?\", body: \"Pas de tokens in foundation.css aan. Componenten lezen die waarden.\" },\n    ]} />\n  );\n}\n"
+    }
+  ]
+}

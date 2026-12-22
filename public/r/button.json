@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "button",
+  "description": "component button",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/button/button.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/button/button.module.css",
+      "content": ".button {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-height: var(--control-height-md);\n  padding: 0 16px;\n  border: 1px solid transparent;\n  border-radius: var(--radius-control);\n  font: 500 15px / 1 var(--font-body);\n  letter-spacing: -0.015em;\n  white-space: nowrap;\n  cursor: pointer;\n  user-select: none;\n  transition:\n    background var(--duration-fast) ease,\n    border-color var(--duration-fast) ease,\n    color var(--duration-fast) ease,\n    transform var(--duration-fast) var(--ease-enter),\n    opacity var(--duration-fast) ease;\n}\n.button:active:not(:disabled):not([aria-disabled=\"true\"]) { transform: scale(var(--press-scale)); }\n.button:disabled { cursor: not-allowed; opacity: 0.45; }\n.button[aria-busy=\"true\"] { cursor: progress; }\n.primary { color: var(--accent-foreground); background: var(--accent); }\n.secondary { color: var(--foreground); background: var(--surface); border-color: var(--border); box-shadow: var(--shadow-resting); }\n.ghost { color: var(--text-secondary); background: transparent; }\n.ink { color: var(--ink-foreground); background: var(--ink); }\n.danger { color: var(--danger); background: var(--surface); border-color: var(--border-strong); }\n.sm { min-height: var(--control-height-sm); padding-inline: 12px; border-radius: 10px; font-size: 14px; }\n.lg { min-height: var(--control-height-lg); padding-inline: 20px; font-size: 16px; }\n.iconOnly { width: var(--control-height-md); padding: 0; }\n.iconOnly.sm { width: var(--control-height-sm); }\n.iconOnly.lg { width: var(--control-height-lg); }\n.label { display: inline-flex; align-items: center; gap: 8px; transition: opacity var(--duration-fast) ease; }\n.hidden { opacity: 0; }\n.spinner {\n  position: absolute;\n  width: 14px;\n  height: 14px;\n  border: 1.5px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: spin 0.7s linear infinite;\n}\n@keyframes spin { to { transform: rotate(360deg); } }\n@media (hover: hover) and (pointer: fine) {\n  .primary:hover:not(:disabled) { background: var(--accent-strong); }\n  .secondary:hover:not(:disabled), .ghost:hover:not(:disabled) { background: var(--surface-muted); color: var(--foreground); }\n  .ink:hover:not(:disabled) { background: color-mix(in oklab, var(--ink) 86%, var(--background)); }\n  .danger:hover:not(:disabled) { background: var(--surface-muted); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .button, .label { transition: none; }\n  .spinner { animation: none; border-right-color: currentColor; opacity: 0.7; }\n}\n"
+    },
+    {
+      "path": "registry/components/button/button.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/button/button.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\nimport type { ButtonHTMLAttributes } from \"react\";\nimport { cx } from \"../../lib/cx\";\nimport styles from \"./button.module.css\";\n\nexport type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"ink\" | \"danger\";\nexport type ButtonSize = \"sm\" | \"md\" | \"lg\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  loading?: boolean;\n  iconOnly?: boolean;\n}\n\nexport const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(\n  {\n    className,\n    variant = \"primary\",\n    size = \"md\",\n    loading = false,\n    iconOnly = false,\n    disabled,\n    children,\n    onClick,\n    type = \"button\",\n    ...props\n  },\n  ref,\n) {\n  return (\n    <button\n      ref={ref}\n      type={type}\n      className={cx(styles.button, styles[variant], styles[size], iconOnly && styles.iconOnly, className)}\n      disabled={disabled}\n      aria-busy={loading || undefined}\n      aria-disabled={loading || props[\"aria-disabled\"] || undefined}\n      onClick={loading ? (event) => event.preventDefault() : onClick}\n      {...props}\n    >\n      {loading ? <span className={styles.spinner} aria-hidden=\"true\" /> : null}\n      <span className={cx(styles.label, loading && styles.hidden)}>{children}</span>\n    </button>\n  );\n});\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}
