@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switch",
+  "type": "registry:ui",
+  "title": "theme-switch",
+  "description": "component theme-switch",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/theme-switch/theme-switch.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/theme-switch/theme-switch.module.css",
+      "content": ".switch {\n  min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px;\n  background: var(--surface); color: var(--foreground); font: 500 13px / 1 var(--font-body); cursor: pointer;\n  transition: background var(--duration-fast) var(--ease-enter), transform var(--duration-fast) var(--ease-enter), color var(--duration-standard) var(--ease-enter);\n}\n.switch:active { transform: scale(var(--press-scale)); }\n@media (prefers-reduced-motion: reduce) { .switch { transition: none; } }\n@media (hover: hover) and (pointer: fine) { .switch:hover { background: var(--surface-muted); } }\n"
+    },
+    {
+      "path": "registry/components/theme-switch/theme-switch.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/theme-switch/theme-switch.tsx",
+      "content": "\"use client\";\nimport styles from \"./theme-switch.module.css\";\n\nexport function ThemeSwitch({ theme, onThemeChange }: { theme: \"light\" | \"dark\"; onThemeChange: (theme: \"light\" | \"dark\") => void }) {\n  const next = theme === \"dark\" ? \"light\" : \"dark\";\n  return (\n    <button type=\"button\" className={styles.switch} onClick={() => onThemeChange(next)} aria-label={next === \"dark\" ? \"Donker thema\" : \"Licht thema\"}>\n      {theme === \"dark\" ? \"Licht\" : \"Donker\"}\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.row { display: inline-flex; align-items: center; gap: 8px; font: 500 14px / 1 var(--font-body); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+.dot[data-tone="live"] { background: var(--accent); animation: live 1.6s var(--ease-enter) infinite; }
+@keyframes live { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .dot[data-tone="live"] { animation: none; } }
+.dot[data-tone="danger"] { background: var(--danger); }

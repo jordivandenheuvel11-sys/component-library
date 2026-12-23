@@ -1,0 +1,164 @@
+/* Lumen tokens. White, gray, black, and one blue accent. */
+:root {
+  color-scheme: light;
+  --background: #f5f5f5;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #eeeeee;
+  --foreground: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --border: #e5e5e5;
+  --border-subtle: #f0f0f0;
+  --border-strong: #d4d4d4;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-subtle: #eff4ff;
+  --accent-foreground: #ffffff;
+  --ink: #111111;
+  --ink-foreground: #ffffff;
+  --success: #2563eb;
+  --warning: #525252;
+  --danger: #111111;
+  --shadow-resting: 0 1px 0 rgb(17 17 17 / 0.04);
+  --shadow-raised: 0 12px 32px rgb(17 17 17 / 0.08);
+  --shadow-floating: 0 20px 48px rgb(17 17 17 / 0.14);
+  --scrim: rgb(17 17 17 / 0.36);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 48px;
+  --space-10: 64px;
+  --space-12: 96px;
+  --radius-control: 12px;
+  --radius-panel: 16px;
+  --radius-surface: 20px;
+  --radius-stage: 28px;
+  --radius-pill: 999px;
+  --control-height-sm: 36px;
+  --control-height-md: 44px;
+  --control-height-lg: 52px;
+  --font-display: var(--font-sans, Manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-sans, Manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face, "IBM Plex Mono"), ui-monospace, monospace;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 44px;
+  --text-4xl: 64px;
+  --leading-body: 1.5;
+  --tracking-display: -0.04em;
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 140ms;
+  --duration-standard: 180ms;
+  --duration-considered: 240ms;
+  --duration-exit: 140ms;
+  --press-scale: 0.98;
+  --focus-outline: var(--accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --surface: #171717;
+  --surface-raised: #1f1f1f;
+  --surface-muted: #262626;
+  --foreground: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --border: #2a2a2a;
+  --border-subtle: #1f1f1f;
+  --border-strong: #404040;
+  --accent: #60a5fa;
+  --accent-strong: #93c5fd;
+  --accent-subtle: #172554;
+  --accent-foreground: #0a0a0a;
+  --ink: #fafafa;
+  --ink-foreground: #0a0a0a;
+  --success: #60a5fa;
+  --warning: #a3a3a3;
+  --danger: #fafafa;
+  --shadow-resting: none;
+  --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.4);
+  --shadow-floating: 0 20px 48px rgb(0 0 0 / 0.55);
+  --scrim: rgb(0 0 0 / 0.64);
+}
+
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+@keyframes lumen-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-slide {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(var(--bar-scale, 1)); }
+}
+@keyframes lumen-reveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes lumen-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(var(--progress, 1)); }
+}
+@keyframes lumen-exit-fade {
+  to { opacity: 0; }
+}
+@keyframes lumen-exit-pop {
+  to { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+@keyframes lumen-exit-slide {
+  to { opacity: 0; transform: translateX(16px); }
+}
+@keyframes lumen-exit-up {
+  to { opacity: 0; transform: translateY(16px); }
+}
+@keyframes lumen-exit-rise {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+    --duration-fast: 1ms;
+    --duration-standard: 1ms;
+    --duration-considered: 1ms;
+    --duration-exit: 1ms;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-height-sm: 44px;
+    --control-height-md: 44px;
+    --control-height-lg: 52px;
+  }
+}

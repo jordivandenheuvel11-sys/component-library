@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "board",
+  "type": "registry:block",
+  "title": "board",
+  "description": "screen board",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/screens/board/board.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/screens/board/board.module.css",
+      "content": ".board { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px; width: min(760px, 100%); }\n.board section { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px; background: var(--surface-muted); }\n.board header { display: flex; align-items: center; justify-content: space-between; }\n.board h2 { margin: 0; font: 500 14px / 1 var(--font-body); }\n.board section { animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n.board section:nth-child(2) { animation-delay: 40ms; }\n.board section:nth-child(3) { animation-delay: 80ms; }\n.board article { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: 400 14px / 1.35 var(--font-body); animation: lumen-rise var(--duration-standard) var(--ease-enter) both; transition: transform var(--duration-standard) var(--ease-enter); }\n@media (hover: hover) and (pointer: fine) { .board article:hover { transform: translateY(-2px); } }\n@media (prefers-reduced-motion: reduce) { .board section, .board article { animation: none; transition: none; } }\n@media (max-width: 700px) { .board { grid-template-columns: 1fr; } }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
+    },
+    {
+      "path": "registry/screens/board/board.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/screens/board/board.tsx",
+      "content": "import { Badge } from \"../../components/badge/badge\";\nimport styles from \"./board.module.css\";\n\nconst columns = [\n  { title: \"Te doen\", cards: [\"Briefing haven\", \"Kleuren vastleggen\"] },\n  { title: \"Bezig\", cards: [\"Navigatie schetsen\"] },\n  { title: \"Klaar\", cards: [\"Kick-off\"] },\n];\n\nexport function BoardScreen() {\n  return (\n    <div className={styles.board}>\n      {columns.map((column) => (\n        <section key={column.title}>\n          <header><h2>{column.title}</h2><Badge>{String(column.cards.length)}</Badge></header>\n          {column.cards.map((card) => <article key={card}>{card}</article>)}\n        </section>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

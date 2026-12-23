@@ -1,0 +1,15 @@
+.row { display: inline-flex; gap: 4px; }
+.star {
+  width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent;
+  color: var(--text-muted); font-size: 22px; cursor: pointer;
+  transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);
+}
+.star[data-on="true"] { color: var(--accent); animation: lumen-pop var(--duration-standard) var(--ease-enter); }
+.star:active { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { .star, .star[data-on="true"] { transition: none; animation: none; } }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

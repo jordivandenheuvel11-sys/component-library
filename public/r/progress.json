@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "progress",
+  "description": "component progress",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/progress/progress.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/progress/progress.module.css",
+      "content": ".wrap { width: min(320px, 100%); }\n.meta { display: flex; justify-content: space-between; margin-bottom: 8px; font: 500 14px / 1 var(--font-body); }\n.track { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: var(--surface-muted); }\n.bar {\n  display: block; height: 100%; transform-origin: left center; background: var(--accent);\n  transform: scaleX(var(--progress, 0));\n  animation: lumen-fill 480ms var(--ease-enter) both;\n}\n@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }\n\n/* local motion */\n@keyframes lumen-fill {\n  from { transform: scaleX(0); }\n  to { transform: scaleX(var(--progress, 1)); }\n}\n"
+    },
+    {
+      "path": "registry/components/progress/progress.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/progress/progress.tsx",
+      "content": "import type { CSSProperties } from \"react\";\nimport styles from \"./progress.module.css\";\n\nexport function Progress({ label, value }: { label: string; value: number }) {\n  return (\n    <div className={styles.wrap}>\n      <div className={styles.meta}><span>{label}</span><span>{value}%</span></div>\n      <div className={styles.track} role=\"progressbar\" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100} aria-label={label}>\n        <span className={styles.bar} style={{ \"--progress\": String(value / 100) } as CSSProperties} />\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

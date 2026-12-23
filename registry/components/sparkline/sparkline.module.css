@@ -1,0 +1,11 @@
+.wrap { display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font: 500 14px / 1 var(--font-body); }
+.wrap > span:last-child { color: var(--text-secondary); }
+.plot { display: inline-flex; transform-origin: left center; animation: lumen-reveal 480ms var(--ease-enter) both; }
+.wrap svg { width: 96px; height: 28px; display: block; }
+@media (prefers-reduced-motion: reduce) { .plot { animation: none; } }
+
+/* local motion */
+@keyframes lumen-reveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

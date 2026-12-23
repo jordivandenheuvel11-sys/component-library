@@ -1,0 +1,14 @@
+.hold {
+  position: relative; overflow: hidden;
+  min-height: var(--control-height-md); padding: 0 16px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--foreground);
+  font: 500 15px / 1 var(--font-body); cursor: pointer;
+}
+.fill {
+  position: absolute; inset: 0; transform-origin: left center;
+  background: var(--accent-subtle);
+  transition: transform 80ms linear;
+}
+.text { position: relative; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }

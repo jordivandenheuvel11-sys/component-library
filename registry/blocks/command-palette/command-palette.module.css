@@ -1,0 +1,24 @@
+.panel { width: min(420px, 100%); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-raised); animation: lumen-pop var(--duration-considered) var(--ease-enter) both; }
+.input { width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--foreground); font: 400 16px / 1 var(--font-body); }
+.panel ul { margin: 0; padding: 0; list-style: none; }
+.panel button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; font: 400 14px / 1 var(--font-body); cursor: pointer; animation: lumen-rise var(--duration-fast) var(--ease-enter) both; transition: background var(--duration-fast) var(--ease-enter); }
+.panel li:nth-child(2) button { animation-delay: 30ms; }
+.panel li:nth-child(3) button { animation-delay: 60ms; }
+.panel li:nth-child(4) button { animation-delay: 90ms; }
+.empty { padding: 12px; color: var(--text-muted); animation: lumen-fade var(--duration-standard) var(--ease-enter); }
+@media (hover: hover) and (pointer: fine) { .panel button:hover { background: var(--surface-muted); } }
+@media (prefers-reduced-motion: reduce) { .panel, .panel button, .empty { animation: none; transition: none; } }
+
+/* local motion */
+@keyframes lumen-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "icon-button",
+  "description": "component icon-button",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/icon-button/icon-button.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/icon-button/icon-button.tsx",
+      "content": "\"use client\";\nimport type { ButtonHTMLAttributes, ReactNode } from \"react\";\nimport { Button } from \"../button/button\";\nimport type { ButtonSize, ButtonVariant } from \"../button/button\";\n\nexport function IconButton({\n  label, children, variant = \"secondary\", size = \"md\", ...props\n}: ButtonHTMLAttributes<HTMLButtonElement> & {\n  label: string;\n  children: ReactNode;\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n}) {\n  return <Button variant={variant} size={size} iconOnly aria-label={label} {...props}>{children}</Button>;\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

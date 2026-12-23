@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "alert",
+  "description": "component alert",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/alert/alert.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/alert/alert.module.css",
+      "content": ".alert { width: min(480px, 100%); padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .alert { animation: none; } }\n.alert strong { display: block; margin-bottom: 4px; font: 500 15px / 1.3 var(--font-body); }\n.alert p { margin: 0; color: var(--text-secondary); font: 400 14px / 1.45 var(--font-body); }\n.alert[data-tone=\"success\"] { border-color: color-mix(in oklab, var(--accent) 35%, var(--border)); background: var(--accent-subtle); }\n.alert[data-tone=\"danger\"] { border-color: color-mix(in oklab, var(--danger) 35%, var(--border)); }\n.alert[data-tone=\"danger\"] strong { color: var(--danger); }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
+    },
+    {
+      "path": "registry/components/alert/alert.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/alert/alert.tsx",
+      "content": "import styles from \"./alert.module.css\";\n\nexport function Alert({ title, children, tone = \"info\" }: { title: string; children: string; tone?: \"info\" | \"success\" | \"danger\" }) {\n  return (\n    <div className={styles.alert} data-tone={tone} role={tone === \"danger\" ? \"alert\" : \"status\"}>\n      <strong>{title}</strong>\n      <p>{children}</p>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

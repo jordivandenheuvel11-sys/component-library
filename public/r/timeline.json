@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "timeline",
+  "description": "component timeline",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/timeline/timeline.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/timeline/timeline.module.css",
+      "content": ".list { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }\n.list li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; font: 400 15px / 1.4 var(--font-body); animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n.list li:nth-child(2) { animation-delay: 40ms; }\n.list li:nth-child(3) { animation-delay: 80ms; }\n@media (prefers-reduced-motion: reduce) { .list li { animation: none; } }\n.list time { color: var(--text-muted); font-variant-numeric: tabular-nums; }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
+    },
+    {
+      "path": "registry/components/timeline/timeline.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/timeline/timeline.tsx",
+      "content": "import styles from \"./timeline.module.css\";\nconst items = [\n  [\"09:10\", \"Briefing vastgelegd\"],\n  [\"11:40\", \"Eerste schets gedeeld\"],\n  [\"16:05\", \"Review gepland\"],\n];\nexport function Timeline() {\n  return (\n    <ol className={styles.list}>\n      {items.map(([time, label]) => (\n        <li key={time}><time>{time}</time><span>{label}</span></li>\n      ))}\n    </ol>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input",
+  "type": "registry:ui",
+  "title": "tag-input",
+  "description": "component tag-input",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/tag-input/tag-input.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/tag-input/tag-input.module.css",
+      "content": ".box { display: flex; flex-direction: column; gap: 8px; width: min(420px, 100%); }\n.label { font: 500 14px / 1 var(--font-body); }\n.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); }\n.tag {\n  min-height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-pill);\n  background: var(--surface-muted); color: var(--foreground); font: 500 13px / 1 var(--font-body); cursor: pointer;\n  animation: lumen-pop var(--duration-standard) var(--ease-enter) both;\n  transition: transform var(--duration-fast) var(--ease-enter), background var(--duration-fast) var(--ease-enter);\n}\n.tag:active { transform: scale(var(--press-scale)); }\n@media (prefers-reduced-motion: reduce) { .tag { animation: none; transition: none; } }\n.input { flex: 1; min-width: 140px; min-height: 32px; border: 0; background: transparent; color: var(--foreground); font: 400 16px / 1 var(--font-body); }\n.input:focus { outline: none; }\n\n/* local motion */\n@keyframes lumen-pop {\n  from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n  to { opacity: 1; transform: none; }\n}\n"
+    },
+    {
+      "path": "registry/components/tag-input/tag-input.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/tag-input/tag-input.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./tag-input.module.css\";\n\nexport function TagInput({ label = \"Labels\" }: { label?: string }) {\n  const [tags, setTags] = useState([\"Ontwerp\", \"Bibliotheek\"]);\n  const [draft, setDraft] = useState(\"\");\n  const add = () => {\n    const value = draft.trim();\n    if (!value || tags.includes(value)) return;\n    setTags((current) => [...current, value]);\n    setDraft(\"\");\n  };\n  return (\n    <div className={styles.box}>\n      <span className={styles.label}>{label}</span>\n      <div className={styles.tags}>\n        {tags.map((tag) => (\n          <button key={tag} type=\"button\" className={styles.tag} onClick={() => setTags((current) => current.filter((item) => item !== tag))} aria-label={`Verwijder ${tag}`}>\n            {tag}\n          </button>\n        ))}\n        <input\n          className={styles.input}\n          value={draft}\n          placeholder=\"Voeg een label toe\"\n          onChange={(event) => setDraft(event.target.value)}\n          onKeyDown={(event) => { if (event.key === \"Enter\") { event.preventDefault(); add(); } }}\n        />\n      </div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

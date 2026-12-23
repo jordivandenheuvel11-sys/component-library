@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lumen-foundation",
+  "type": "registry:style",
+  "title": "Lumen-basis",
+  "description": "Tokens voor kleur, letter, ruimte en beweging.",
+  "files": [
+    {
+      "path": "registry/foundation.css",
+      "type": "registry:file",
+      "target": "@components/lumen/foundation.css",
+      "content": "/* Lumen tokens. White, gray, black, and one blue accent. */\n:root {\n  color-scheme: light;\n  --background: #f5f5f5;\n  --surface: #ffffff;\n  --surface-raised: #ffffff;\n  --surface-muted: #eeeeee;\n  --foreground: #111111;\n  --text-secondary: #525252;\n  --text-muted: #737373;\n  --border: #e5e5e5;\n  --border-subtle: #f0f0f0;\n  --border-strong: #d4d4d4;\n  --accent: #2563eb;\n  --accent-strong: #1d4ed8;\n  --accent-subtle: #eff4ff;\n  --accent-foreground: #ffffff;\n  --ink: #111111;\n  --ink-foreground: #ffffff;\n  --success: #2563eb;\n  --warning: #525252;\n  --danger: #111111;\n  --shadow-resting: 0 1px 0 rgb(17 17 17 / 0.04);\n  --shadow-raised: 0 12px 32px rgb(17 17 17 / 0.08);\n  --shadow-floating: 0 20px 48px rgb(17 17 17 / 0.14);\n  --scrim: rgb(17 17 17 / 0.36);\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --space-8: 48px;\n  --space-10: 64px;\n  --space-12: 96px;\n  --radius-control: 12px;\n  --radius-panel: 16px;\n  --radius-surface: 20px;\n  --radius-stage: 28px;\n  --radius-pill: 999px;\n  --control-height-sm: 36px;\n  --control-height-md: 44px;\n  --control-height-lg: 52px;\n  --font-display: var(--font-sans, Manrope), ui-sans-serif, system-ui, sans-serif;\n  --font-body: var(--font-sans, Manrope), ui-sans-serif, system-ui, sans-serif;\n  --font-mono: var(--font-mono-face, \"IBM Plex Mono\"), ui-monospace, monospace;\n  --text-xs: 13px;\n  --text-sm: 14px;\n  --text-base: 16px;\n  --text-lg: 20px;\n  --text-xl: 24px;\n  --text-2xl: 32px;\n  --text-3xl: 44px;\n  --text-4xl: 64px;\n  --leading-body: 1.5;\n  --tracking-display: -0.04em;\n  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);\n  --duration-fast: 140ms;\n  --duration-standard: 180ms;\n  --duration-considered: 240ms;\n  --duration-exit: 140ms;\n  --press-scale: 0.98;\n  --focus-outline: var(--accent);\n}\n\n:root[data-theme=\"dark\"] {\n  color-scheme: dark;\n  --background: #0a0a0a;\n  --surface: #171717;\n  --surface-raised: #1f1f1f;\n  --surface-muted: #262626;\n  --foreground: #fafafa;\n  --text-secondary: #a3a3a3;\n  --text-muted: #737373;\n  --border: #2a2a2a;\n  --border-subtle: #1f1f1f;\n  --border-strong: #404040;\n  --accent: #60a5fa;\n  --accent-strong: #93c5fd;\n  --accent-subtle: #172554;\n  --accent-foreground: #0a0a0a;\n  --ink: #fafafa;\n  --ink-foreground: #0a0a0a;\n  --success: #60a5fa;\n  --warning: #a3a3a3;\n  --danger: #fafafa;\n  --shadow-resting: none;\n  --shadow-raised: 0 12px 32px rgb(0 0 0 / 0.4);\n  --shadow-floating: 0 20px 48px rgb(0 0 0 / 0.55);\n  --scrim: rgb(0 0 0 / 0.64);\n}\n\n:focus:not(:focus-visible) { outline: none; }\n:focus-visible {\n  outline: 2px solid var(--focus-outline);\n  outline-offset: 2px;\n}\n\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n@keyframes lumen-pop {\n  from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-slide {\n  from { opacity: 0; transform: translateX(16px); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-up {\n  from { opacity: 0; transform: translateY(16px); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-grow {\n  from { transform: scaleY(0); }\n  to { transform: scaleY(var(--bar-scale, 1)); }\n}\n@keyframes lumen-reveal {\n  from { transform: scaleX(0); }\n  to { transform: scaleX(1); }\n}\n@keyframes lumen-fill {\n  from { transform: scaleX(0); }\n  to { transform: scaleX(var(--progress, 1)); }\n}\n@keyframes lumen-exit-fade {\n  to { opacity: 0; }\n}\n@keyframes lumen-exit-pop {\n  to { opacity: 0; transform: translateY(-4px) scale(0.98); }\n}\n@keyframes lumen-exit-slide {\n  to { opacity: 0; transform: translateX(16px); }\n}\n@keyframes lumen-exit-up {\n  to { opacity: 0; transform: translateY(16px); }\n}\n@keyframes lumen-exit-rise {\n  to { opacity: 0; transform: translateY(8px); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --press-scale: 1;\n    --duration-fast: 1ms;\n    --duration-standard: 1ms;\n    --duration-considered: 1ms;\n    --duration-exit: 1ms;\n  }\n}\n\n@media (pointer: coarse) {\n  :root {\n    --control-height-sm: 44px;\n    --control-height-md: 44px;\n    --control-height-lg: 52px;\n  }\n}\n"
+    },
+    {
+      "path": "registry/motion-tokens.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/motion-tokens.ts",
+      "content": "export const motion = {\n  fast: 140,\n  standard: 180,\n  considered: 240,\n  overlayExit: 140,\n  ease: \"cubic-bezier(0.23, 1, 0.32, 1)\",\n} as const;\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    },
+    {
+      "path": "registry/lib/use-reduced-motion.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/use-reduced-motion.ts",
+      "content": "\"use client\";\nimport { useSyncExternalStore } from \"react\";\n\nfunction subscribe(onStoreChange: () => void) {\n  const media = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n  media.addEventListener(\"change\", onStoreChange);\n  return () => media.removeEventListener(\"change\", onStoreChange);\n}\n\nexport function useReducedMotion() {\n  return useSyncExternalStore(subscribe, () => window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches, () => false);\n}\n"
+    }
+  ]
+}

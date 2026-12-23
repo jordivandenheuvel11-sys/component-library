@@ -1,0 +1,12 @@
+.screen { display: flex; flex-direction: column; gap: 24px; }
+.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }
+.row { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; }
+.screen > * { animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }
+.row > *:nth-child(2) { animation: lumen-rise var(--duration-considered) var(--ease-enter) 60ms both; }
+@media (prefers-reduced-motion: reduce) { .screen > *, .row > * { animation: none; } }
+
+/* local motion */
+@keyframes lumen-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

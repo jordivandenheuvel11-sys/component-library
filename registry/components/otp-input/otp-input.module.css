@@ -1,0 +1,17 @@
+.row { display: flex; gap: 8px; }
+.cell {
+  width: 48px; height: 56px; text-align: center;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); color: var(--foreground);
+  font: 500 20px / 1 var(--font-body);
+  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);
+}
+.cell:focus { border-color: var(--accent); }
+.cell[data-filled="true"] { animation: lumen-pop var(--duration-fast) var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) { .cell, .cell[data-filled="true"] { transition: none; animation: none; } }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

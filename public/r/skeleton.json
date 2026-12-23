@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "skeleton",
+  "description": "component skeleton",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/skeleton/skeleton.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/skeleton/skeleton.module.css",
+      "content": ".stack { display: flex; flex-direction: column; gap: 10px; width: min(320px, 100%); }\n.line { display: block; height: 12px; border-radius: var(--radius-pill); background: var(--text-muted); animation: pulse 1.2s ease infinite; }\n@keyframes pulse { 50% { opacity: 0.45; } }\n@media (prefers-reduced-motion: reduce) { .line { animation: none; } }\n"
+    },
+    {
+      "path": "registry/components/skeleton/skeleton.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/skeleton/skeleton.tsx",
+      "content": "import styles from \"./skeleton.module.css\";\n\nexport function Skeleton({ lines = 3 }: { lines?: number }) {\n  return (\n    <div className={styles.stack} aria-hidden=\"true\">\n      {Array.from({ length: lines }, (_, index) => <span key={index} className={styles.line} style={{ width: `${100 - index * 12}%` }} />)}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

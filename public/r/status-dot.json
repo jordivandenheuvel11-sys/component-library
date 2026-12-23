@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "status-dot",
+  "description": "component status-dot",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/status-dot/status-dot.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/status-dot/status-dot.module.css",
+      "content": ".row { display: inline-flex; align-items: center; gap: 8px; font: 500 14px / 1 var(--font-body); }\n.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }\n.dot[data-tone=\"live\"] { background: var(--accent); animation: live 1.6s var(--ease-enter) infinite; }\n@keyframes live { 50% { opacity: 0.35; } }\n@media (prefers-reduced-motion: reduce) { .dot[data-tone=\"live\"] { animation: none; } }\n.dot[data-tone=\"danger\"] { background: var(--danger); }\n"
+    },
+    {
+      "path": "registry/components/status-dot/status-dot.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/status-dot/status-dot.tsx",
+      "content": "import styles from \"./status-dot.module.css\";\n\nexport function StatusDot({ label, tone = \"neutral\" }: { label: string; tone?: \"neutral\" | \"live\" | \"danger\" }) {\n  return (\n    <span className={styles.row}>\n      <span className={styles.dot} data-tone={tone} aria-hidden=\"true\" />\n      {label}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

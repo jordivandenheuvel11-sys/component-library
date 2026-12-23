@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "code-block",
+  "description": "component code-block",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/code-block/code-block.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/code-block/code-block.module.css",
+      "content": ".block { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .block { animation: none; } }\n.copy {\n  display: block; margin: 8px 8px 0 auto; min-height: 44px; padding: 0 12px;\n  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--foreground);\n  font: 500 12px / 1 var(--font-body); cursor: pointer;\n}\n.block pre { margin: 0; padding: 12px 16px 16px; overflow: auto; }\n.block code { font: 400 13px / 1.55 var(--font-mono); color: var(--foreground); white-space: pre; }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
+    },
+    {
+      "path": "registry/components/code-block/code-block.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/code-block/code-block.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./code-block.module.css\";\n\nexport function CodeBlock({ code, language }: { code: string; language?: string }) {\n  void language;\n  const [copied, setCopied] = useState(false);\n  return (\n    <div className={styles.block}>\n      <button type=\"button\" className={styles.copy} onClick={async () => {\n        await navigator.clipboard.writeText(code);\n        setCopied(true);\n        window.setTimeout(() => setCopied(false), 1400);\n      }}>{copied ? \"Gekopieerd\" : \"Kopieer code\"}</button>\n      <pre><code>{code}</code></pre>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

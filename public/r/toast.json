@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "toast",
+  "description": "component toast",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/toast/toast.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/toast/toast.module.css",
+      "content": ".toast {\n  position: fixed; right: 24px; bottom: 24px; z-index: 50;\n  display: flex; align-items: center; gap: 16px;\n  padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--ink-foreground);\n  font: 500 14px / 1 var(--font-body); box-shadow: var(--shadow-floating);\n  animation: lumen-up var(--duration-considered) var(--ease-enter);\n}\n.toast[data-leaving] { animation: lumen-exit-up var(--duration-exit) var(--ease-enter) forwards; pointer-events: none; }\n.toast button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }\n@media (prefers-reduced-motion: reduce) { .toast, .toast[data-leaving] { animation: none; } }\n\n/* local motion */\n@keyframes lumen-up {\n  from { opacity: 0; transform: translateY(16px); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-exit-up {\n  to { opacity: 0; transform: translateY(16px); }\n}\n"
+    },
+    {
+      "path": "registry/components/toast/toast.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/toast/toast.tsx",
+      "content": "\"use client\";\nimport { createPortal } from \"react-dom\";\nimport { useEffect, useState } from \"react\";\nimport { Button } from \"../button/button\";\nimport { usePresence } from \"../../lib/use-presence\";\nimport styles from \"./toast.module.css\";\n\nexport function ToastDemo() {\n  const [open, setOpen] = useState(false);\n  const { present, leaving } = usePresence(open);\n  useEffect(() => {\n    if (!open) return;\n    const timer = window.setTimeout(() => setOpen(false), 4000);\n    return () => window.clearTimeout(timer);\n  }, [open]);\n  return (\n    <div>\n      <Button onClick={() => setOpen(true)}>Toon melding</Button>\n      {present && typeof document !== \"undefined\" ? createPortal(\n        <div className={styles.toast} data-leaving={leaving || undefined} role=\"status\">\n          <span>Wijzigingen opgeslagen</span>\n          <button type=\"button\" onClick={() => setOpen(false)}>Sluiten</button>\n        </div>,\n        document.body,\n      ) : null}\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

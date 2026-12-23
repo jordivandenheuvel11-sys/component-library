@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "type": "registry:ui",
+  "title": "sparkline",
+  "description": "component sparkline",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/sparkline/sparkline.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/sparkline/sparkline.module.css",
+      "content": ".wrap { display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font: 500 14px / 1 var(--font-body); }\n.wrap > span:last-child { color: var(--text-secondary); }\n.plot { display: inline-flex; transform-origin: left center; animation: lumen-reveal 480ms var(--ease-enter) both; }\n.wrap svg { width: 96px; height: 28px; display: block; }\n@media (prefers-reduced-motion: reduce) { .plot { animation: none; } }\n\n/* local motion */\n@keyframes lumen-reveal {\n  from { transform: scaleX(0); }\n  to { transform: scaleX(1); }\n}\n"
+    },
+    {
+      "path": "registry/components/sparkline/sparkline.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/sparkline/sparkline.tsx",
+      "content": "import styles from \"./sparkline.module.css\";\nexport function Sparkline({ label = \"Omzet deze week\" }: { label?: string }) {\n  return (\n    <span className={styles.wrap}>\n      <span className={styles.plot}>\n        <svg viewBox=\"0 0 96 28\" aria-hidden=\"true\"><polyline fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" points=\"1,20 16,16 32,18 48,10 64,12 80,6 95,8\" /></svg>\n      </span>\n      <span>{label}</span>\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.wrap { width: min(480px, 100%); }
+.list { display: flex; gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.step { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font: 500 14px / 1 var(--font-body); }
+.step span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-muted); transition: background var(--duration-standard) var(--ease-enter), color var(--duration-fast) var(--ease-enter), transform var(--duration-standard) var(--ease-enter); }
+.step[data-state="current"] span { animation: lumen-pop var(--duration-standard) var(--ease-enter); }
+.copy { margin: 0 0 16px; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); animation: lumen-rise var(--duration-standard) var(--ease-enter); }
+.step[data-state="current"] { color: var(--foreground); }
+.step[data-state="current"] span, .step[data-state="done"] span { background: var(--accent); color: var(--accent-foreground); }
+.actions { display: flex; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .step span, .step[data-state="current"] span, .copy { transition: none; animation: none; } }
+
+/* local motion */
+@keyframes lumen-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

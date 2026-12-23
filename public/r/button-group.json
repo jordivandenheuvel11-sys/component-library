@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "button-group",
+  "description": "component button-group",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/button-group/button-group.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/button-group/button-group.module.css",
+      "content": ".group { display: inline-flex; align-items: stretch; }\n.group > * { border-radius: 0; }\n.group > *:first-child { border-radius: var(--radius-control) 0 0 var(--radius-control); }\n.group > *:last-child { border-radius: 0 var(--radius-control) var(--radius-control) 0; }\n.group > * + * { margin-left: -1px; }\n"
+    },
+    {
+      "path": "registry/components/button-group/button-group.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/button-group/button-group.tsx",
+      "content": "\"use client\";\nimport type { ReactNode } from \"react\";\nimport styles from \"./button-group.module.css\";\n\nexport function ButtonGroup({ children, label }: { children: ReactNode; label: string }) {\n  return <div className={styles.group} role=\"group\" aria-label={label}>{children}</div>;\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

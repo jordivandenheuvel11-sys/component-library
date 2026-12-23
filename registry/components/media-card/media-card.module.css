@@ -1,0 +1,17 @@
+.card { width: min(320px, 100%); overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); animation: lumen-rise var(--duration-considered) var(--ease-enter) both; transition: transform var(--duration-standard) var(--ease-enter); }
+.media { height: 148px; background: var(--surface-muted); animation: lumen-fade var(--duration-considered) var(--ease-enter); }
+@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .card, .media { animation: none; transition: none; } }
+.body { padding: 16px; }
+.body h3 { margin: 0 0 4px; font: 500 16px / 1.3 var(--font-display); letter-spacing: -0.02em; }
+.body p { margin: 0; color: var(--text-secondary); font: 400 14px / 1.4 var(--font-body); }
+
+/* local motion */
+@keyframes lumen-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,10 @@
+.field { display: flex; flex-direction: column; gap: 12px; width: min(320px, 100%); }
+.meta { display: flex; justify-content: space-between; font: 500 14px / 1 var(--font-body); }
+.range { width: 100%; accent-color: var(--accent); }
+.meta span:last-child { font-variant-numeric: tabular-nums; animation: lumen-fade var(--duration-fast) var(--ease-enter); }
+
+/* local motion */
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

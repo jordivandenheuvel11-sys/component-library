@@ -1,0 +1,9 @@
+.field { display: flex; flex-direction: column; gap: 8px; width: min(280px, 100%); font: 500 14px / 1 var(--font-body); }
+.control {
+  display: flex; align-items: center; gap: 8px;
+  min-height: var(--control-height-md); padding: 0 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface);
+}
+.control input { width: 100%; border: 0; background: transparent; color: var(--foreground); font: 500 16px / 1 var(--font-body); }
+.control input:focus { outline: none; }
+.control:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "drawer",
+  "description": "component drawer",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/drawer/drawer.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/drawer/drawer.module.css",
+      "content": ".layer { position: fixed; inset: 0; z-index: 40; }\n.scrim { position: absolute; inset: 0; border: 0; background: var(--scrim); animation: lumen-fade var(--duration-standard) var(--ease-enter); }\n.drawer {\n  position: absolute; top: 0; right: 0; width: min(380px, 100%); height: 100%; padding: 32px 24px;\n  overflow: auto; overscroll-behavior: contain;\n  background: var(--surface); box-shadow: var(--shadow-floating);\n  animation: lumen-slide var(--duration-considered) var(--ease-enter);\n}\n.layer[data-leaving] { pointer-events: none; }\n.layer[data-leaving] .scrim { animation: lumen-exit-fade var(--duration-exit) var(--ease-enter) forwards; }\n.layer[data-leaving] .drawer { animation: lumen-exit-slide var(--duration-exit) var(--ease-enter) forwards; }\n.drawer h2 { margin: 0 0 8px; font: 500 24px / 1.2 var(--font-display); letter-spacing: -0.03em; }\n.drawer p { margin: 0 0 24px; color: var(--text-secondary); }\n@media (prefers-reduced-motion: reduce) { .scrim, .drawer, .layer[data-leaving] .scrim, .layer[data-leaving] .drawer { animation: none; } }\n\n/* local motion */\n@keyframes lumen-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n@keyframes lumen-slide {\n  from { opacity: 0; transform: translateX(16px); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-exit-fade {\n  to { opacity: 0; }\n}\n@keyframes lumen-exit-slide {\n  to { opacity: 0; transform: translateX(16px); }\n}\n"
+    },
+    {
+      "path": "registry/components/drawer/drawer.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/drawer/drawer.tsx",
+      "content": "\"use client\";\nimport { createPortal } from \"react-dom\";\nimport { Button } from \"../button/button\";\nimport { useOverlay } from \"../../lib/use-overlay\";\nimport { usePresence } from \"../../lib/use-presence\";\nimport styles from \"./drawer.module.css\";\n\nexport function Drawer({ open, title, children, onClose }: { open: boolean; title: string; children: string; onClose: () => void }) {\n  const { present, leaving } = usePresence(open);\n  useOverlay(open, onClose);\n  if (!present || typeof document === \"undefined\") return null;\n  return createPortal(\n    <div className={styles.layer} data-leaving={leaving || undefined}>\n      <button type=\"button\" className={styles.scrim} aria-label=\"Sluit paneel\" onClick={onClose} />\n      <aside className={styles.drawer} role=\"dialog\" aria-modal=\"true\" aria-label={title}>\n        <h2>{title}</h2>\n        <p>{children}</p>\n        <Button data-overlay-close=\"\" onClick={onClose}>Sluit paneel</Button>\n      </aside>\n    </div>,\n    document.body,\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+.box { display: flex; flex-direction: column; gap: 8px; width: min(420px, 100%); }
+.label { font: 500 14px / 1 var(--font-body); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); }
+.tag {
+  min-height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-pill);
+  background: var(--surface-muted); color: var(--foreground); font: 500 13px / 1 var(--font-body); cursor: pointer;
+  animation: lumen-pop var(--duration-standard) var(--ease-enter) both;
+  transition: transform var(--duration-fast) var(--ease-enter), background var(--duration-fast) var(--ease-enter);
+}
+.tag:active { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { .tag { animation: none; transition: none; } }
+.input { flex: 1; min-width: 140px; min-height: 32px; border: 0; background: transparent; color: var(--foreground); font: 400 16px / 1 var(--font-body); }
+.input:focus { outline: none; }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

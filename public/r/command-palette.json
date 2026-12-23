@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette",
+  "type": "registry:block",
+  "title": "command-palette",
+  "description": "block command-palette",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/command-palette/command-palette.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/command-palette/command-palette.module.css",
+      "content": ".panel { width: min(420px, 100%); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-raised); animation: lumen-pop var(--duration-considered) var(--ease-enter) both; }\n.input { width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--foreground); font: 400 16px / 1 var(--font-body); }\n.panel ul { margin: 0; padding: 0; list-style: none; }\n.panel button { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; font: 400 14px / 1 var(--font-body); cursor: pointer; animation: lumen-rise var(--duration-fast) var(--ease-enter) both; transition: background var(--duration-fast) var(--ease-enter); }\n.panel li:nth-child(2) button { animation-delay: 30ms; }\n.panel li:nth-child(3) button { animation-delay: 60ms; }\n.panel li:nth-child(4) button { animation-delay: 90ms; }\n.empty { padding: 12px; color: var(--text-muted); animation: lumen-fade var(--duration-standard) var(--ease-enter); }\n@media (hover: hover) and (pointer: fine) { .panel button:hover { background: var(--surface-muted); } }\n@media (prefers-reduced-motion: reduce) { .panel, .panel button, .empty { animation: none; transition: none; } }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n@keyframes lumen-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n@keyframes lumen-pop {\n  from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n  to { opacity: 1; transform: none; }\n}\n"
+    },
+    {
+      "path": "registry/blocks/command-palette/command-palette.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/blocks/command-palette/command-palette.tsx",
+      "content": "\"use client\";\nimport { useMemo, useState } from \"react\";\nimport styles from \"./command-palette.module.css\";\n\nconst items = [\"Nieuw project\", \"Open inbox\", \"Ga naar instellingen\", \"Nodig iemand uit\"];\n\nexport function CommandPaletteBlock() {\n  const [query, setQuery] = useState(\"\");\n  const matches = useMemo(() => items.filter((item) => item.toLowerCase().includes(query.toLowerCase())), [query]);\n  return (\n    <div className={styles.panel}>\n      <input className={styles.input} value={query} onChange={(event) => setQuery(event.target.value)} placeholder=\"Zoek een actie\" aria-label=\"Zoek een actie\" />\n      <ul>\n        {matches.length ? matches.map((item) => <li key={item}><button type=\"button\">{item}</button></li>) : <li className={styles.empty}>Geen actie gevonden</li>}\n      </ul>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

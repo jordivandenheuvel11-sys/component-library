@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-confirm",
+  "type": "registry:ui",
+  "title": "hold-confirm",
+  "description": "component hold-confirm",
+  "registryDependencies": [
+    "/r/lumen-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/hold-confirm/hold-confirm.module.css",
+      "type": "registry:component",
+      "target": "@components/lumen/components/hold-confirm/hold-confirm.module.css",
+      "content": ".hold {\n  position: relative; overflow: hidden;\n  min-height: var(--control-height-md); padding: 0 16px;\n  border: 1px solid var(--border-strong); border-radius: var(--radius-control);\n  background: var(--surface); color: var(--foreground);\n  font: 500 15px / 1 var(--font-body); cursor: pointer;\n}\n.fill {\n  position: absolute; inset: 0; transform-origin: left center;\n  background: var(--accent-subtle);\n  transition: transform 80ms linear;\n}\n.text { position: relative; }\n@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }\n"
+    },
+    {
+      "path": "registry/components/hold-confirm/hold-confirm.tsx",
+      "type": "registry:component",
+      "target": "@components/lumen/components/hold-confirm/hold-confirm.tsx",
+      "content": "\"use client\";\nimport { useRef, useState } from \"react\";\nimport styles from \"./hold-confirm.module.css\";\n\nexport function HoldConfirm({ label, onConfirm }: { label: string; onConfirm?: () => void }) {\n  const [progress, setProgress] = useState(0);\n  const frame = useRef<number | null>(null);\n  const start = useRef(0);\n  const stop = () => {\n    if (frame.current) cancelAnimationFrame(frame.current);\n    frame.current = null;\n    setProgress(0);\n  };\n  const tick = (now: number) => {\n    const next = Math.min(1, (now - start.current) / 900);\n    setProgress(next);\n    if (next >= 1) {\n      stop();\n      onConfirm?.();\n      return;\n    }\n    frame.current = requestAnimationFrame(tick);\n  };\n  return (\n    <button\n      type=\"button\"\n      className={styles.hold}\n      onPointerDown={() => { start.current = performance.now(); frame.current = requestAnimationFrame(tick); }}\n      onPointerUp={stop}\n      onPointerLeave={stop}\n      onKeyDown={(event) => { if (event.key === \"Enter\" || event.key === \" \") { event.preventDefault(); onConfirm?.(); } }}\n    >\n      <span className={styles.fill} style={{ transform: `scaleX(${progress})` }} />\n      <span className={styles.text}>{label}</span>\n    </button>\n  );\n}\n"
+    },
+    {
+      "path": "registry/lib/cx.ts",
+      "type": "registry:component",
+      "target": "@components/lumen/lib/cx.ts",
+      "content": "export function cx(...parts: Array<string | false | null | undefined>) {\n  return parts.filter(Boolean).join(\" \");\n}\n"
+    }
+  ]
+}

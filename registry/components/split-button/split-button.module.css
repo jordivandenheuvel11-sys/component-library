@@ -1,0 +1,29 @@
+.wrap { position: relative; display: inline-flex; }
+.main { border-radius: var(--radius-control) 0 0 var(--radius-control); }
+.wrap > button:nth-child(2) { border-radius: 0 var(--radius-control) var(--radius-control) 0; border-left: 1px solid color-mix(in oklab, var(--accent-foreground) 28%, transparent); }
+.menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 4;
+  min-width: 180px; padding: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-panel);
+  background: var(--surface); box-shadow: var(--shadow-floating);
+  animation: lumen-pop var(--duration-standard) var(--ease-enter);
+}
+.menu[data-leaving] { animation: lumen-exit-pop var(--duration-exit) var(--ease-enter) forwards; pointer-events: none; }
+.caret { display: inline-block; transition: transform var(--duration-standard) var(--ease-enter); }
+.caret[data-open] { transform: rotate(180deg); }
+.item {
+  display: block; width: 100%; min-height: 40px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--foreground);
+  font: 400 14px / 1 var(--font-body); text-align: left; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .item:hover { background: var(--surface-muted); } }
+@media (prefers-reduced-motion: reduce) { .menu, .menu[data-leaving], .caret { animation: none; transition: none; } }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-exit-pop {
+  to { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
