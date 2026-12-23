@@ -12,7 +12,7 @@
       "path": "registry/blocks/stats/stats.module.css",
       "type": "registry:component",
       "target": "@components/lumen/blocks/stats/stats.module.css",
-      "content": ".row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }\n.row > * { width: 100%; }\n@media (max-width: 700px) { .row { grid-template-columns: 1fr; } }\n"
+      "content": ".row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }\n.row > * { width: 100%; }\n.row > *:nth-child(2) { animation-delay: 40ms; }\n.row > *:nth-child(3) { animation-delay: 80ms; }\n@media (max-width: 700px) { .row { grid-template-columns: 1fr; } }\n"
     },
     {
       "path": "registry/blocks/stats/stats.tsx",

@@ -1,6 +1,8 @@
 .row { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; border: 0; background: transparent; color: var(--foreground); font: 400 16px / 1.3 var(--font-body); cursor: pointer; }
 .track { width: 44px; height: 26px; padding: 3px; border-radius: var(--radius-pill); background: var(--border-strong); transition: background var(--duration-standard) ease; }
-.thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-resting); transition: transform var(--duration-standard) var(--ease-enter); }
+.thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-resting); transition: transform var(--duration-standard) var(--ease-move); }
 .row[aria-checked="true"] .track { background: var(--accent); }
 .row[aria-checked="true"] .thumb { transform: translateX(18px); }
+.row:active .thumb { transform: scale(0.92); }
+.row[aria-checked="true"]:active .thumb { transform: translateX(18px) scale(0.92); }
 @media (prefers-reduced-motion: reduce) { .track, .thumb { transition: none; } }

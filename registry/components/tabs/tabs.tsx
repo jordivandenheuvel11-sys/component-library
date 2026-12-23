@@ -14,7 +14,7 @@ export function Tabs({ items }: { items: Array<{ id: string; label: string; cont
           </button>
         ))}
       </div>
-      <div className={styles.panel} role="tabpanel">{current.content}</div>
+      <div key={current.id} className={styles.panel} role="tabpanel">{current.content}</div>
     </div>
   );
 }

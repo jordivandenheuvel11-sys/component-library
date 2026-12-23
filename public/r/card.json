@@ -12,7 +12,7 @@
       "path": "registry/components/card/card.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/card/card.module.css",
-      "content": ".card {\n  display: flex; flex-direction: column; gap: 12px;\n  width: min(360px, 100%); padding: 20px;\n  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);\n}\n.card h3 { margin: 0; font: 500 18px / 1.25 var(--font-display); letter-spacing: -0.03em; }\n.card p { margin: 0; color: var(--text-secondary); font: 400 15px / 1.5 var(--font-body); }\n"
+      "content": ".card {\n  display: flex; flex-direction: column; gap: 12px;\n  width: min(360px, 100%); padding: 20px;\n  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);\n  animation: lumen-rise var(--duration-considered) var(--ease-enter) both;\n  transition: transform var(--duration-standard) var(--ease-enter), border-color var(--duration-fast) var(--ease-enter);\n}\n@media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-2px); border-color: var(--border-strong); } }\n@media (prefers-reduced-motion: reduce) { .card { animation: none; transition: none; } }\n.card h3 { margin: 0; font: 500 18px / 1.25 var(--font-display); letter-spacing: -0.03em; }\n.card p { margin: 0; color: var(--text-secondary); font: 400 15px / 1.5 var(--font-body); }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/components/card/card.tsx",

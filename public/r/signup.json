@@ -12,7 +12,7 @@
       "path": "registry/blocks/signup/signup.module.css",
       "type": "registry:component",
       "target": "@components/lumen/blocks/signup/signup.module.css",
-      "content": ".card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }\n.card h2 { margin: 0; font: 500 28px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n"
+      "content": ".card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .card { animation: none; } }\n.card h2 { margin: 0; font: 500 28px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/blocks/signup/signup.tsx",

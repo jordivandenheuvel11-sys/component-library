@@ -14,11 +14,13 @@ export function PreviewPanel({ id, usage }: { id: string; usage: string }) {
         <button type="button" role="tab" aria-selected={tab === "code"} onClick={() => setTab("code")}>Code</button>
       </div>
       {tab === "preview" ? (
-        <div className="preview">
+        <div className="preview" key={tab}>
           <Demo id={id} />
         </div>
       ) : (
-        <CodeBlock code={usage} />
+        <div className="preview-code" key={tab}>
+          <CodeBlock code={usage} />
+        </div>
       )}
     </div>
   );

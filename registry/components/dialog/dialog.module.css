@@ -5,8 +5,20 @@
 }
 .dialog::backdrop { background: var(--scrim); }
 .dialog[open] { animation: enter var(--duration-considered) var(--ease-enter); }
+.dialog[data-closing] { animation: leave var(--duration-exit) var(--ease-enter) forwards; }
+.dialog[open]::backdrop { animation: lumen-fade var(--duration-considered) var(--ease-enter); }
+.dialog[data-closing]::backdrop { animation: fade-out var(--duration-exit) var(--ease-enter) forwards; }
 .dialog h2 { margin: 0 0 8px; font: 500 20px / 1.2 var(--font-display); letter-spacing: -0.03em; }
 .dialog p { margin: 0 0 24px; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } }
+@keyframes leave { to { opacity: 0; transform: translateY(4px) scale(0.98); } }
+@keyframes fade-out { to { opacity: 0; } }
+.dialog { overflow: auto; overscroll-behavior: contain; }
+@media (prefers-reduced-motion: reduce) { .dialog[open], .dialog[data-closing], .dialog::backdrop { animation: none; } }
+
+/* local motion */
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -12,7 +12,7 @@
       "path": "registry/components/theme-switch/theme-switch.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/theme-switch/theme-switch.module.css",
-      "content": ".switch {\n  min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px;\n  background: var(--surface); color: var(--foreground); font: 500 13px / 1 var(--font-body); cursor: pointer;\n  transition: background var(--duration-fast) var(--ease-enter);\n}\n@media (hover: hover) and (pointer: fine) { .switch:hover { background: var(--surface-muted); } }\n"
+      "content": ".switch {\n  min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px;\n  background: var(--surface); color: var(--foreground); font: 500 13px / 1 var(--font-body); cursor: pointer;\n  transition: background var(--duration-fast) var(--ease-enter), transform var(--duration-fast) var(--ease-enter), color var(--duration-standard) var(--ease-enter);\n}\n.switch:active { transform: scale(var(--press-scale)); }\n@media (prefers-reduced-motion: reduce) { .switch { transition: none; } }\n@media (hover: hover) and (pointer: fine) { .switch:hover { background: var(--surface-muted); } }\n"
     },
     {
       "path": "registry/components/theme-switch/theme-switch.tsx",

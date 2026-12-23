@@ -12,13 +12,13 @@
       "path": "registry/components/slider/slider.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/slider/slider.module.css",
-      "content": ".field { display: flex; flex-direction: column; gap: 12px; width: min(320px, 100%); }\n.meta { display: flex; justify-content: space-between; font: 500 14px / 1 var(--font-body); }\n.range { width: 100%; accent-color: var(--accent); }\n"
+      "content": ".field { display: flex; flex-direction: column; gap: 12px; width: min(320px, 100%); }\n.meta { display: flex; justify-content: space-between; font: 500 14px / 1 var(--font-body); }\n.range { width: 100%; accent-color: var(--accent); }\n.meta span:last-child { font-variant-numeric: tabular-nums; animation: lumen-fade var(--duration-fast) var(--ease-enter); }\n\n/* local motion */\n@keyframes lumen-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n"
     },
     {
       "path": "registry/components/slider/slider.tsx",
       "type": "registry:component",
       "target": "@components/lumen/components/slider/slider.tsx",
-      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./slider.module.css\";\n\nexport function Slider({ label, min = 0, max = 100, defaultValue = 40 }: { label: string; min?: number; max?: number; defaultValue?: number }) {\n  const [value, setValue] = useState(defaultValue);\n  return (\n    <label className={styles.field}>\n      <span className={styles.meta}><span>{label}</span><span>{value}</span></span>\n      <input className={styles.range} type=\"range\" min={min} max={max} value={value} onChange={(event) => setValue(Number(event.target.value))} />\n    </label>\n  );\n}\n"
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport styles from \"./slider.module.css\";\n\nexport function Slider({ label, min = 0, max = 100, defaultValue = 40 }: { label: string; min?: number; max?: number; defaultValue?: number }) {\n  const [value, setValue] = useState(defaultValue);\n  return (\n    <label className={styles.field}>\n      <span className={styles.meta}><span>{label}</span><span key={value}>{value}</span></span>\n      <input className={styles.range} type=\"range\" min={min} max={max} value={value} onChange={(event) => setValue(Number(event.target.value))} />\n    </label>\n  );\n}\n"
     },
     {
       "path": "registry/lib/cx.ts",

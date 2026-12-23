@@ -1,4 +1,12 @@
 .group { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; }
 .group legend { margin-bottom: 8px; font: 500 14px / 1 var(--font-body); }
 .row { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 16px / 1.3 var(--font-body); }
-.row input { width: 18px; height: 18px; accent-color: var(--accent); }
+.row input { width: 18px; height: 18px; accent-color: var(--accent); transition: transform var(--duration-fast) var(--ease-enter); }
+.row input:checked { animation: lumen-pop var(--duration-standard) var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) { .row input, .row input:checked { transition: none; animation: none; } }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

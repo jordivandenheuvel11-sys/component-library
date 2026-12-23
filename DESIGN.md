@@ -1,17 +1,17 @@
 ---
 name: Lumen
-description: Een eigen React-bibliotheek in wit, zwart en één blauw accent.
+description: Een eigen React-bibliotheek in wit, grijs, zwart en één blauw accent.
 colors:
-  background: "#f7f7f5"
+  background: "#f5f5f5"
   surface: "#ffffff"
-  foreground: "#141414"
-  text-secondary: "#5c5c58"
-  border: "#e6e6e1"
-  accent: "#1f5eff"
-  accent-subtle: "#eef3ff"
-  danger: "#8f2d2d"
-  dark-background: "#000000"
-  dark-surface: "#181818"
+  foreground: "#111111"
+  text-secondary: "#525252"
+  border: "#e5e5e5"
+  accent: "#2563eb"
+  accent-subtle: "#eff4ff"
+  danger: "#111111"
+  dark-background: "#0a0a0a"
+  dark-surface: "#171717"
 typography:
   display:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
@@ -50,16 +50,18 @@ components:
 
 ## Overview
 
-Lumen is een bibliotheek voor productschermen. De pagina is warm wit, tekst is bijna zwart, en blauw markeert alleen actie, selectie en focus. Hiërarchie komt uit ruimte en lettergrootte. Kaarten hebben een volledige haarlijn, geen schaduw als decoratie.
+Lumen is een bibliotheek voor productschermen. De pagina is koel grijs, vlakken zijn wit, tekst is zwart, en blauw markeert alleen actie, selectie en focus. Hiërarchie komt uit ruimte en lettergrootte. Kaarten hebben een volledige haarlijn, geen schaduw als decoratie.
 
 ## Colors
 
-- Warm papierwit (#f7f7f5) is de paginakleur.
+- Koel grijs (#f5f5f5) is de paginakleur.
 - Zuiver wit (#ffffff) is het vlak van kaarten, velden en panelen.
-- Bijna-zwart (#141414) is primaire tekst en de inktknop.
-- Signaalblauw (#1f5eff) is de primaire actie, de geselecteerde staat en de focusring.
-- Donkerrood (#8f2d2d) verschijnt alleen bij een fout of een destructieve actie.
-- In het donkere thema is de pagina zwart (#000000) en het vlak #181818.
+- Lichtgrijs (#eeeeee) is de gedempte vulling van tabs, stages en geselecteerde rijen.
+- Zwart (#111111) is primaire tekst en de inktknop.
+- Grijs (#525252 en #737373) is secundaire en gedempte tekst.
+- Blauw (#2563eb) is de primaire actie, de geselecteerde staat en de focusring.
+- Een fout of een destructieve actie blijft in zwart, met een sterkere rand en een duidelijk label.
+- In het donkere thema is de pagina #0a0a0a, het vlak #171717 en het accent #60a5fa.
 
 ## Typography
 
@@ -76,6 +78,18 @@ Rustende vlakken zijn vlak, met een haarlijn. Een zwevend menu of een dialoog kr
 ## Shapes
 
 Bediening heeft hoeken van 12px. Panelen hebben 16px. Grotere vlakken hebben 20px. Een kind binnen een vlak volgt de buitenradius min de tussenruimte, zolang die uitkomst groter is dan 2px.
+
+## Motion
+
+Beweging legt uit waar iets vandaan komt en wat er veranderde. Binnenkomen gebruikt opacity en transform, met ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. Er is geen stuiter en geen ease-in.
+
+- 140ms voor hover, drukken, tooltip en vertrek.
+- 180ms voor menu, tab, schakelaar en lijstkeuze.
+- 240ms voor dialoog, lade, blad en pagina-inhoud.
+- Grafieken tekenen in 480 tot 640ms, van de basis of van links, zodat de waarde leesbaar blijft.
+- Lijsten en kaarten komen kort na elkaar binnen, met 40ms tussenstappen.
+- Een lade schuift van rechts. Een blad komt van onder. Een menu groeit vanaf de knop.
+- Bij verminderde beweging verdwijnt de verplaatsing en blijft de wissel direct.
 
 ## Components
 

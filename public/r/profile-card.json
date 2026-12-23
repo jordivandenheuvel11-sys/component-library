@@ -12,7 +12,7 @@
       "path": "registry/components/profile-card/profile-card.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/profile-card/profile-card.module.css",
-      "content": ".card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(280px, 100%); padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }\n.card h3 { margin: 0; font: 500 18px / 1.2 var(--font-display); letter-spacing: -0.03em; }\n.card p { margin: 4px 0 0; color: var(--text-secondary); font: 400 14px / 1.4 var(--font-body); }\n"
+      "content": ".card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(280px, 100%); padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .card { animation: none; } }\n.card h3 { margin: 0; font: 500 18px / 1.2 var(--font-display); letter-spacing: -0.03em; }\n.card p { margin: 4px 0 0; color: var(--text-secondary); font: 400 14px / 1.4 var(--font-body); }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/components/profile-card/profile-card.tsx",

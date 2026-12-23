@@ -1,5 +1,15 @@
 .wrap { width: min(320px, 100%); }
 .meta { display: flex; justify-content: space-between; margin-bottom: 8px; font: 500 14px / 1 var(--font-body); }
 .track { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: var(--surface-muted); }
-.bar { display: block; height: 100%; transform-origin: left center; background: var(--accent); transition: transform var(--duration-considered) var(--ease-enter); }
-@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+.bar {
+  display: block; height: 100%; transform-origin: left center; background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  animation: lumen-fill 480ms var(--ease-enter) both;
+}
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+
+/* local motion */
+@keyframes lumen-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(var(--progress, 1)); }
+}

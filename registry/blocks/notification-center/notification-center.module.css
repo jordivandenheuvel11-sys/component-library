@@ -1,5 +1,17 @@
 .panel { width: min(380px, 100%); padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
 .panel h2 { margin: 8px 12px 4px; font: 500 16px / 1.2 var(--font-display); }
 .panel ul { margin: 0; padding: 0; list-style: none; }
-.panel li { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; font: 400 14px / 1.35 var(--font-body); }
+.panel { animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }
+.panel li { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; font: 400 14px / 1.35 var(--font-body); animation: lumen-rise var(--duration-standard) var(--ease-enter) both; transition: background var(--duration-fast) var(--ease-enter); }
+.panel li:nth-child(2) { animation-delay: 40ms; }
+.panel li:nth-child(3) { animation-delay: 80ms; }
+.panel li:nth-child(4) { animation-delay: 120ms; }
+@media (hover: hover) and (pointer: fine) { .panel li:hover { background: var(--surface-muted); } }
+@media (prefers-reduced-motion: reduce) { .panel, .panel li { animation: none; transition: none; } }
 .panel time { color: var(--text-muted); white-space: nowrap; }
+
+/* local motion */
+@keyframes lumen-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

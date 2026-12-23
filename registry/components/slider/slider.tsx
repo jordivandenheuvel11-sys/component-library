@@ -6,7 +6,7 @@ export function Slider({ label, min = 0, max = 100, defaultValue = 40 }: { label
   const [value, setValue] = useState(defaultValue);
   return (
     <label className={styles.field}>
-      <span className={styles.meta}><span>{label}</span><span>{value}</span></span>
+      <span className={styles.meta}><span>{label}</span><span key={value}>{value}</span></span>
       <input className={styles.range} type="range" min={min} max={max} value={value} onChange={(event) => setValue(Number(event.target.value))} />
     </label>
   );

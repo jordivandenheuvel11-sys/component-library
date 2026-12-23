@@ -12,7 +12,7 @@ export function Accordion({ items }: { items: Array<{ title: string; body: strin
           <div key={item.title} className={styles.item}>
             <button type="button" className={styles.trigger} aria-expanded={expanded} onClick={() => setOpen(expanded ? -1 : index)}>
               {item.title}
-              <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+              <span className={styles.icon} aria-hidden="true" />
             </button>
             <div className={styles.panel} data-open={expanded}>
               <p>{item.body}</p>

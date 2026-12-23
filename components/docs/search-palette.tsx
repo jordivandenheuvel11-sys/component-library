@@ -3,17 +3,19 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { catalog, itemHref, kindLabel } from "@/lib/catalog";
+import { usePresence } from "@/registry/lib/use-presence";
 
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const { present, leaving } = usePresence(open);
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
     return catalog.filter((item) => !q || item.title.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.id.includes(q)).slice(0, 8);
   }, [query]);
 
-  if (!open) return null;
+  if (!present) return null;
 
   function go(index: number) {
     const item = matches[index];
@@ -23,7 +25,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   }
 
   return (
-    <div className="palette" onClick={onClose} role="presentation">
+    <div className="palette" data-leaving={leaving || undefined} onClick={onClose} role="presentation">
       <div className="palette-panel" onClick={(event) => event.stopPropagation()} role="dialog" aria-label="Zoek in de bibliotheek">
         <input
           autoFocus={typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches}

@@ -1,2 +1,15 @@
-.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(760px, 100%); padding: 12px 0; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(760px, 100%); min-width: 0; padding: 12px 0; }
+.header > :nth-child(2) { flex: 1; min-width: 0; }
+@media (max-width: 520px) {
+  .header { flex-wrap: wrap; }
+  .header > :nth-child(2) { order: 3; flex-basis: 100%; }
+}
 .header strong { font: 500 16px / 1 var(--font-body); letter-spacing: -0.02em; }
+.header { animation: lumen-fade var(--duration-considered) var(--ease-enter) both; }
+@media (prefers-reduced-motion: reduce) { .header { animation: none; } }
+
+/* local motion */
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

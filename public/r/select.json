@@ -12,7 +12,7 @@
       "path": "registry/components/select/select.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/select/select.module.css",
-      "content": ".field { display: flex; flex-direction: column; gap: 8px; width: min(320px, 100%); font: 500 14px / 1 var(--font-body); }\n.select {\n  min-height: var(--control-height-md); padding: 0 14px;\n  border: 1px solid var(--border); border-radius: var(--radius-control);\n  background: var(--surface); color: var(--foreground); font: 400 16px / 1 var(--font-body);\n}\n"
+      "content": ".field { display: flex; flex-direction: column; gap: 8px; width: min(320px, 100%); font: 500 14px / 1 var(--font-body); }\n.select {\n  min-height: var(--control-height-md); padding: 0 14px;\n  border: 1px solid var(--border); border-radius: var(--radius-control);\n  background: var(--surface); color: var(--foreground); font: 400 16px / 1 var(--font-body);\n  transition: border-color var(--duration-fast) var(--ease-enter), box-shadow var(--duration-fast) var(--ease-enter);\n}\n.select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }\n@media (prefers-reduced-motion: reduce) { .select { transition: none; } }\n"
     },
     {
       "path": "registry/components/select/select.tsx",

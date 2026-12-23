@@ -12,7 +12,7 @@
       "path": "registry/components/search-field/search-field.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/search-field/search-field.module.css",
-      "content": ".search { position: relative; display: block; width: min(360px, 100%); }\n.icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }\n.search input { padding-left: 36px; }\n"
+      "content": ".search { position: relative; display: block; width: min(360px, 100%); min-width: 0; }\n.icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }\n.search input { padding-left: 36px; }\n.search > * { width: 100%; min-width: 0; }\n"
     },
     {
       "path": "registry/components/search-field/search-field.tsx",

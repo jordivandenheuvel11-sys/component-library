@@ -1,4 +1,13 @@
 .wrap { position: relative; display: inline-block; }
-.pop { position: absolute; z-index: 4; margin-top: 8px; animation: rise var(--duration-standard) var(--ease-enter); }
-@keyframes rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+.pop { position: absolute; z-index: 4; margin-top: 8px; animation: lumen-pop var(--duration-standard) var(--ease-enter); }
+.pop[data-leaving] { animation: lumen-exit-pop var(--duration-exit) var(--ease-enter) forwards; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pop, .pop[data-leaving] { animation: none; } }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-exit-pop {
+  to { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}

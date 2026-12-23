@@ -24,7 +24,7 @@ export function InboxScreen() {
           </li>
         ))}
       </ul>
-      <article>
+      <article key={current.subject}>
         <h2>{current.subject}</h2>
         <p>{current.preview}</p>
         <p>{current.body}</p>

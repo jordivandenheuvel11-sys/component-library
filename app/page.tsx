@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/registry/components/button/button";
 import { ChoiceCard } from "@/registry/components/choice-card/choice-card";
 import { MetricCard } from "@/registry/components/metric-card/metric-card";
+import { Demo } from "@/components/docs/demos";
 import { catalog, itemHref } from "@/lib/catalog";
 
 const featured = ["button", "choice-card", "dialog", "calendar", "login", "dashboard"];
@@ -25,7 +26,7 @@ export default function HomePage() {
             <Link className="ghost-link" href="/docs/choosing">Hoe je kiest</Link>
           </div>
           <div className="hero-specimen">
-            <div style={{ width: 220 }}><MetricCard label="Open taken" value="14" hint="3 verlopen vandaag" /></div>
+            <div style={{ width: 240 }}><MetricCard label="Open taken" value="14" hint="3 verlopen vandaag" /></div>
             <ChoiceCard options={[{ title: "Alleen ik", body: "Niemand anders ziet dit." }, { title: "Het team", body: "De werkruimte kijkt mee." }]} />
             <Button>Bewaar wijzigingen</Button>
           </div>
@@ -39,11 +40,13 @@ export default function HomePage() {
         </div>
         <div className="card-grid">
           {picks.map((item) => (
-            <Link key={item.id} className="item-card" href={itemHref(item)}>
-              <div className="item-stage">{item.title}</div>
-              <strong>{item.title}</strong>
-              <span>{item.description}</span>
-            </Link>
+            <article key={item.id} className={item.id === "dashboard" ? "item-card item-card-wide" : "item-card"}>
+              <div className="item-stage"><Demo id={item.id} /></div>
+              <Link href={itemHref(item)}>
+                <strong>{item.title}</strong>
+                <span>{item.description}</span>
+              </Link>
+            </article>
           ))}
         </div>
       </section>

@@ -12,7 +12,7 @@
       "path": "registry/components/empty-state/empty-state.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/empty-state/empty-state.module.css",
-      "content": ".empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: min(420px, 100%); padding: 32px 0; }\n.empty h3 { margin: 0; font: 500 20px / 1.2 var(--font-display); letter-spacing: -0.03em; }\n.empty p { margin: 0 0 8px; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); }\n"
+      "content": ".empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: min(420px, 100%); padding: 32px 0; animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .empty { animation: none; } }\n.empty h3 { margin: 0; font: 500 20px / 1.2 var(--font-display); letter-spacing: -0.03em; }\n.empty p { margin: 0 0 8px; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/components/empty-state/empty-state.tsx",

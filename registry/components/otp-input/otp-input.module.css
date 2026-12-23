@@ -7,4 +7,11 @@
   transition: border-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-enter);
 }
 .cell:focus { border-color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
+.cell[data-filled="true"] { animation: lumen-pop var(--duration-fast) var(--ease-enter); }
+@media (prefers-reduced-motion: reduce) { .cell, .cell[data-filled="true"] { transition: none; animation: none; } }
+
+/* local motion */
+@keyframes lumen-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

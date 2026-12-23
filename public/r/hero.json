@@ -12,7 +12,7 @@
       "path": "registry/blocks/hero/hero.module.css",
       "type": "registry:component",
       "target": "@components/lumen/blocks/hero/hero.module.css",
-      "content": ".hero { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(640px, 100%); }\n.hero h1 { margin: 0; max-width: 16ch; font: 500 40px / 1.05 var(--font-display); letter-spacing: -0.04em; }\n.hero p { margin: 0; max-width: 42ch; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); }\n"
+      "content": ".hero { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(640px, 100%); }\n.hero h1 { margin: 0; max-width: 16ch; font: 500 40px / 1.05 var(--font-display); letter-spacing: -0.04em; animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n.hero p { margin: 0; max-width: 42ch; color: var(--text-secondary); font: 400 16px / 1.5 var(--font-body); animation: lumen-rise var(--duration-considered) var(--ease-enter) 60ms both; }\n.hero > :last-child { animation: lumen-rise var(--duration-considered) var(--ease-enter) 100ms both; }\n@media (prefers-reduced-motion: reduce) { .hero h1, .hero p, .hero > :last-child { animation: none; } }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/blocks/hero/hero.tsx",

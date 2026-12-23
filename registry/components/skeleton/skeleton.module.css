@@ -1,4 +1,4 @@
 .stack { display: flex; flex-direction: column; gap: 10px; width: min(320px, 100%); }
-.line { display: block; height: 12px; border-radius: var(--radius-pill); background: var(--surface-muted); animation: pulse 1.2s ease infinite; }
+.line { display: block; height: 12px; border-radius: var(--radius-pill); background: var(--text-muted); animation: pulse 1.2s ease infinite; }
 @keyframes pulse { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .line { animation: none; } }

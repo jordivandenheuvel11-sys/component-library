@@ -12,7 +12,7 @@
       "path": "registry/blocks/app-header/app-header.module.css",
       "type": "registry:component",
       "target": "@components/lumen/blocks/app-header/app-header.module.css",
-      "content": ".header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(760px, 100%); padding: 12px 0; }\n.header strong { font: 500 16px / 1 var(--font-body); letter-spacing: -0.02em; }\n"
+      "content": ".header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(760px, 100%); min-width: 0; padding: 12px 0; }\n.header > :nth-child(2) { flex: 1; min-width: 0; }\n@media (max-width: 520px) {\n  .header { flex-wrap: wrap; }\n  .header > :nth-child(2) { order: 3; flex-basis: 100%; }\n}\n.header strong { font: 500 16px / 1 var(--font-body); letter-spacing: -0.02em; }\n.header { animation: lumen-fade var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .header { animation: none; } }\n\n/* local motion */\n@keyframes lumen-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n"
     },
     {
       "path": "registry/blocks/app-header/app-header.tsx",

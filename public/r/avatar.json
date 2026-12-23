@@ -12,7 +12,7 @@
       "path": "registry/components/avatar/avatar.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/avatar/avatar.module.css",
-      "content": ".avatar {\n  display: inline-grid; place-items: center; border-radius: 50%;\n  background: var(--ink); color: var(--ink-foreground); font: 500 13px / 1 var(--font-body);\n}\n.sm { width: 28px; height: 28px; font-size: 11px; }\n.md { width: 40px; height: 40px; }\n.lg { width: 56px; height: 56px; font-size: 16px; }\n"
+      "content": ".avatar {\n  display: inline-grid; place-items: center; border-radius: 50%;\n  background: var(--ink); color: var(--ink-foreground); font: 500 13px / 1 var(--font-body);\n  animation: lumen-pop var(--duration-standard) var(--ease-enter) both;\n}\n@media (prefers-reduced-motion: reduce) { .avatar { animation: none; } }\n.sm { width: 28px; height: 28px; font-size: 11px; }\n.md { width: 40px; height: 40px; }\n.lg { width: 56px; height: 56px; font-size: 16px; }\n\n/* local motion */\n@keyframes lumen-pop {\n  from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/components/avatar/avatar.tsx",

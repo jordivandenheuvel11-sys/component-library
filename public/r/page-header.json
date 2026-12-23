@@ -12,7 +12,7 @@
       "path": "registry/blocks/page-header/page-header.module.css",
       "type": "registry:component",
       "target": "@components/lumen/blocks/page-header/page-header.module.css",
-      "content": ".header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(720px, 100%); }\n.header h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n"
+      "content": ".header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(720px, 100%); }\n.header h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n.header { animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n@media (prefers-reduced-motion: reduce) { .header { animation: none; } }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/blocks/page-header/page-header.tsx",

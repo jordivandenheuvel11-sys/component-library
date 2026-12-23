@@ -16,6 +16,7 @@ export function Stepper() {
           </li>
         ))}
       </ol>
+      <p key={STEPS[step]} className={styles.copy}>{STEPS[step]} is de huidige stap.</p>
       <div className={styles.actions}>
         <Button variant="secondary" disabled={step === 0} onClick={() => setStep((value) => value - 1)}>Vorige stap</Button>
         <Button disabled={step === STEPS.length - 1} onClick={() => setStep((value) => value + 1)}>Volgende stap</Button>

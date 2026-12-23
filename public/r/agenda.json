@@ -12,7 +12,7 @@
       "path": "registry/screens/agenda/agenda.module.css",
       "type": "registry:component",
       "target": "@components/lumen/screens/agenda/agenda.module.css",
-      "content": ".screen { display: flex; flex-direction: column; gap: 24px; }\n.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n.row { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; }\n"
+      "content": ".screen { display: flex; flex-direction: column; gap: 24px; }\n.screen h2 { margin: 0; font: 500 32px / 1.1 var(--font-display); letter-spacing: -0.04em; }\n.row { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; }\n.screen > * { animation: lumen-rise var(--duration-considered) var(--ease-enter) both; }\n.row > *:nth-child(2) { animation: lumen-rise var(--duration-considered) var(--ease-enter) 60ms both; }\n@media (prefers-reduced-motion: reduce) { .screen > *, .row > * { animation: none; } }\n\n/* local motion */\n@keyframes lumen-rise {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/screens/agenda/agenda.tsx",

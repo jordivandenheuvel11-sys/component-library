@@ -1,12 +1,30 @@
 .layer { position: fixed; inset: 0; z-index: 40; }
-.scrim { position: absolute; inset: 0; border: 0; background: var(--scrim); animation: fade var(--duration-standard) ease; }
+.scrim { position: absolute; inset: 0; border: 0; background: var(--scrim); animation: lumen-fade var(--duration-standard) var(--ease-enter); }
 .drawer {
   position: absolute; top: 0; right: 0; width: min(380px, 100%); height: 100%; padding: 32px 24px;
+  overflow: auto; overscroll-behavior: contain;
   background: var(--surface); box-shadow: var(--shadow-floating);
-  animation: slide var(--duration-considered) var(--ease-enter);
+  animation: lumen-slide var(--duration-considered) var(--ease-enter);
 }
+.layer[data-leaving] { pointer-events: none; }
+.layer[data-leaving] .scrim { animation: lumen-exit-fade var(--duration-exit) var(--ease-enter) forwards; }
+.layer[data-leaving] .drawer { animation: lumen-exit-slide var(--duration-exit) var(--ease-enter) forwards; }
 .drawer h2 { margin: 0 0 8px; font: 500 24px / 1.2 var(--font-display); letter-spacing: -0.03em; }
 .drawer p { margin: 0 0 24px; color: var(--text-secondary); }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slide { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .scrim, .drawer { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scrim, .drawer, .layer[data-leaving] .scrim, .layer[data-leaving] .drawer { animation: none; } }
+
+/* local motion */
+@keyframes lumen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lumen-slide {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lumen-exit-fade {
+  to { opacity: 0; }
+}
+@keyframes lumen-exit-slide {
+  to { opacity: 0; transform: translateX(16px); }
+}

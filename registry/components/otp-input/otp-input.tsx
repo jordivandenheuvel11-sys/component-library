@@ -20,6 +20,7 @@ export function OtpInput({ length = 6, onComplete }: { length?: number; onComple
           key={index}
           ref={(node) => { refs.current[index] = node; }}
           className={styles.cell}
+          data-filled={digit ? "true" : undefined}
           inputMode="numeric"
           autoComplete={index === 0 ? "one-time-code" : "off"}
           maxLength={1}

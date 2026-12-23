@@ -12,7 +12,7 @@
       "path": "registry/components/breadcrumb/breadcrumb.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/breadcrumb/breadcrumb.module.css",
-      "content": ".list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font: 400 14px / 1 var(--font-body); color: var(--text-muted); }\n.list li + li::before { content: \"/\"; margin-right: 8px; color: var(--border-strong); }\n.list a { color: var(--text-secondary); text-decoration: none; }\n.list [aria-current=\"page\"] { color: var(--foreground); font-weight: 500; }\n"
+      "content": ".list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font: 400 14px / 1 var(--font-body); color: var(--text-muted); }\n.list li + li::before { content: \"/\"; margin-right: 8px; color: var(--border-strong); }\n.list a { color: var(--text-secondary); text-decoration: none; transition: color var(--duration-fast) var(--ease-enter); }\n@media (hover: hover) and (pointer: fine) { .list a:hover { color: var(--foreground); } }\n.list [aria-current=\"page\"] { color: var(--foreground); font-weight: 500; }\n"
     },
     {
       "path": "registry/components/breadcrumb/breadcrumb.tsx",

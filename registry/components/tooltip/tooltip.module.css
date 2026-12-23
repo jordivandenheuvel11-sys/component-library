@@ -4,7 +4,9 @@
   position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
   padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--ink-foreground);
   font: 400 13px / 1.2 var(--font-body); white-space: nowrap;
-  animation: rise var(--duration-fast) var(--ease-enter);
+  animation: tip-in var(--duration-fast) var(--ease-enter);
 }
-@keyframes rise { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translate(-50%, 0); } }
-@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+.tip[data-leaving] { animation: tip-out var(--duration-exit) var(--ease-enter) forwards; }
+@keyframes tip-in { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes tip-out { to { opacity: 0; transform: translate(-50%, 4px); } }
+@media (prefers-reduced-motion: reduce) { .tip, .tip[data-leaving] { animation: none; } }

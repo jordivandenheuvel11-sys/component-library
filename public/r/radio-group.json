@@ -12,7 +12,7 @@
       "path": "registry/components/radio-group/radio-group.module.css",
       "type": "registry:component",
       "target": "@components/lumen/components/radio-group/radio-group.module.css",
-      "content": ".group { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; }\n.group legend { margin-bottom: 8px; font: 500 14px / 1 var(--font-body); }\n.row { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 16px / 1.3 var(--font-body); }\n.row input { width: 18px; height: 18px; accent-color: var(--accent); }\n"
+      "content": ".group { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; border: 0; }\n.group legend { margin-bottom: 8px; font: 500 14px / 1 var(--font-body); }\n.row { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 400 16px / 1.3 var(--font-body); }\n.row input { width: 18px; height: 18px; accent-color: var(--accent); transition: transform var(--duration-fast) var(--ease-enter); }\n.row input:checked { animation: lumen-pop var(--duration-standard) var(--ease-enter); }\n@media (prefers-reduced-motion: reduce) { .row input, .row input:checked { transition: none; animation: none; } }\n\n/* local motion */\n@keyframes lumen-pop {\n  from { opacity: 0; transform: translateY(-4px) scale(0.98); }\n  to { opacity: 1; transform: none; }\n}\n"
     },
     {
       "path": "registry/components/radio-group/radio-group.tsx",
